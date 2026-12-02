@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+suite100/report.md
+suite100/results/*
+!suite100/results/scores.md

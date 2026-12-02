@@ -1,0 +1,24 @@
+#!/bin/zsh
+# Focus mode: quit every app except the ones you work in, so local models get the memory.
+# Apps are asked to quit normally, so anything unsaved still prompts you. Run with --dry-run to see the list.
+KEEP=("kotrai" "Google Chrome" "app_mode_loader" "Terminal" "iTerm2" "Claude" "LM Studio" "Finder" "Tailscale")
+apps=$(osascript -e 'tell application "System Events" to get name of every application process whose background only is false' | tr ',' '\n' | sed 's/^ *//')
+quit=()
+while IFS= read -r app; do
+  [[ -z "$app" ]] && continue
+  (( ${KEEP[(Ie)$app]} )) && continue
+  quit+=("$app")
+done <<< "$apps"
+if [[ "$1" == "--dry-run" ]]; then
+  printf 'Would quit: %s\n' "${(j:, :)quit}"
+  exit 0
+fi
+for app in "${quit[@]}"; do
+  osascript -e "tell application \"$app\" to quit" >/dev/null 2>&1 &
+done
+wait
+# The iOS Simulator keeps its devices booted after the app quits.
+xcrun simctl shutdown all >/dev/null 2>&1
+sleep 3
+printf 'Quit: %s\n' "${(j:, :)quit}"
+memory_pressure | tail -1

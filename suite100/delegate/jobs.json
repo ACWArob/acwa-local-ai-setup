@@ -1,0 +1,564 @@
+[
+  {
+    "id": "D03",
+    "title": "Totals for 24 listings, cheapest and grand total",
+    "brief": "Compute the total cost (price + shipping) of each of 24 listings, then say which listing is cheapest in total and what all 24 totals add up to.",
+    "final_format": "One line per listing in input order, `ID: total` (two decimals), then two more lines:\n`CHEAPEST: ID` (the listing with the lowest total)\n`SUM: total of all 24 totals`\nNothing else.",
+    "units": [
+      {
+        "id": "L01",
+        "text": "[L01] Y2K baggy wide leg dark wash jeans\n  price $22.50 | shipping $5.99 | source depop",
+        "desc": "Y2K baggy wide leg dark wash jeans",
+        "shared": false
+      },
+      {
+        "id": "L03",
+        "text": "[L03] Uniqlo baggy wide leg jeans in navy blue, size 33x26.5 leg opening:11 #baggy #wideleg\n  price $11.00 | shipping $5.99 | source depop",
+        "desc": "Uniqlo baggy wide leg jeans in navy blue, size 33x26.5 leg o",
+        "shared": false
+      },
+      {
+        "id": "L04",
+        "text": "[L04] Polo Ralph Lauren Baggy Wide Leg Jeans\n  price $20.00 | shipping $5.99 | source depop",
+        "desc": "Polo Ralph Lauren Baggy Wide Leg Jeans",
+        "shared": false
+      },
+      {
+        "id": "L05",
+        "text": "[L05] Y2K 2000s baggy wide leg blue jeans with faded wash and distressed details #skater\n  price $9.75 | shipping $5.99 | source depop",
+        "desc": "Y2K 2000s baggy wide leg blue jeans with faded wash and dist",
+        "shared": false
+      },
+      {
+        "id": "L06",
+        "text": "[L06] Levi's 550 Relaxed Fit Jeans W36 L32\n  price $15.00 | shipping $0.00 | source marketplace",
+        "desc": "Levi's 550 Relaxed Fit Jeans W36 L32",
+        "shared": false
+      },
+      {
+        "id": "L07",
+        "text": "[L07] Levi's Relaxed Fit 550 blue jeans\n  price $10.00 | shipping $5.99 | source depop",
+        "desc": "Levi's Relaxed Fit 550 blue jeans",
+        "shared": false
+      },
+      {
+        "id": "L08",
+        "text": "[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00 | shipping $5.99 | source depop",
+        "desc": "Levi's 550 Relaxed Fit Medium Wash Blue Jeans",
+        "shared": false
+      },
+      {
+        "id": "L09",
+        "text": "[L09] Vintage Levi’s 550 Relaxed Fit Jeans\n  price $10.00 | shipping $5.99 | source depop",
+        "desc": "Vintage Levi’s 550 Relaxed Fit Jeans",
+        "shared": false
+      },
+      {
+        "id": "L10",
+        "text": "[L10] Levi's 550 '92 Jeans Distressed 34x30 Faded Gray Relaxed Fit Tapered\n  price $12.00 | shipping $1.99 | source depop",
+        "desc": "Levi's 550 '92 Jeans Distressed 34x30 Faded Gray Relaxed Fit",
+        "shared": false
+      },
+      {
+        "id": "L11",
+        "text": "[L11] Levi's 550 blue jeans\n  price $12.00 | shipping $5.99 | source depop",
+        "desc": "Levi's 550 blue jeans",
+        "shared": false
+      },
+      {
+        "id": "L12",
+        "text": "[L12] Levi's 550 black jeans size 33x30 #denim #levis\n  price $11.00 | shipping $5.99 | source depop",
+        "desc": "Levi's 550 black jeans size 33x30 #denim #levis",
+        "shared": false
+      },
+      {
+        "id": "L16",
+        "text": "[L16] Levi's 550 blue jeans\n  price $12.50 | shipping $1.99 | source depop",
+        "desc": "Levi's 550 blue jeans",
+        "shared": false
+      },
+      {
+        "id": "L17",
+        "text": "[L17] Vintage 200”s Levi's 550 Relaxed Fit blue jeans Size 33x34\n  price $15.00 | shipping $5.99 | source depop",
+        "desc": "Vintage 200”s Levi's 550 Relaxed Fit blue jeans Size 33x34",
+        "shared": false
+      },
+      {
+        "id": "L18",
+        "text": "[L18] Levi's 550 relaxed straight wide leg 2000s jeans\n  price $16.50 | shipping $5.99 | source depop",
+        "desc": "Levi's 550 relaxed straight wide leg 2000s jeans",
+        "shared": false
+      },
+      {
+        "id": "L20",
+        "text": "[L20] Vintage 2000s Levi 550 Relaxed Fit Black Jeans\n  price $30.00 | shipping $1.99 | source depop",
+        "desc": "Vintage 2000s Levi 550 Relaxed Fit Black Jeans",
+        "shared": false
+      },
+      {
+        "id": "L21",
+        "text": "[L21] Vintage Levi’s 550 Relaxed Fit Light Wash Denim Jorts Size 34\n  price $20.00 | shipping $5.99 | source depop",
+        "desc": "Vintage Levi’s 550 Relaxed Fit Light Wash Denim Jorts Size 3",
+        "shared": false
+      },
+      {
+        "id": "L23",
+        "text": "[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14 | shipping $1.99 | source depop",
+        "desc": "Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans",
+        "shared": false
+      },
+      {
+        "id": "L26",
+        "text": "[L26] y2k vintage Levi’s slub dark wash 569 loose straight baggy jeans with nice wash. #levis #y2k #baggy\n  price $30.00 | shipping $5.99 | source depop",
+        "desc": "y2k vintage Levi’s slub dark wash 569 loose straight baggy j",
+        "shared": false
+      },
+      {
+        "id": "L27",
+        "text": "[L27] Levi’s Loose Straight 569 Distressed Men Jeans Size 36x32\n  price $25.50 | shipping $5.49 | source depop",
+        "desc": "Levi’s Loose Straight 569 Distressed Men Jeans Size 36x32",
+        "shared": false
+      },
+      {
+        "id": "L28",
+        "text": "[L28] Levi’s 569 y2k 2000s fog wash denim stacked loose relaxed fit baggy faded distressed skater jeans\n  price $18.99 | shipping $3.99 | source depop",
+        "desc": "Levi’s 569 y2k 2000s fog wash denim stacked loose relaxed fi",
+        "shared": false
+      },
+      {
+        "id": "L31",
+        "text": "[L31] Levis vintage y2k 569 loose straight baggy jeans with dark wash and paint splatter\n  price $29.99 | shipping $5.99 | source depop",
+        "desc": "Levis vintage y2k 569 loose straight baggy jeans with dark w",
+        "shared": false
+      },
+      {
+        "id": "L33",
+        "text": "[L33] Levi's 569 loose straight cotton jeans in blue, size 32 #denim #straight\n  price $17.00 | shipping $5.99 | source depop",
+        "desc": "Levi's 569 loose straight cotton jeans in blue, size 32 #den",
+        "shared": false
+      },
+      {
+        "id": "L36",
+        "text": "[L36] 2000’s Levi’s 569 loose baggy jeans\n  price $24.00 | shipping $1.99 | source depop",
+        "desc": "2000’s Levi’s 569 loose baggy jeans",
+        "shared": false
+      },
+      {
+        "id": "L39",
+        "text": "[L39] Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit Utility Pants\n  price $16.99 | shipping $1.99 | source depop",
+        "desc": "Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit ",
+        "shared": false
+      }
+    ],
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(L\\d{2})\\s*[:=]\\s*\\$?\\s*([\\d.,]+)",
+        "expected": {
+          "L01": 28.49,
+          "L03": 16.99,
+          "L04": 25.99,
+          "L05": 15.74,
+          "L06": 15.0,
+          "L07": 15.99,
+          "L08": 20.99,
+          "L09": 15.99,
+          "L10": 13.99,
+          "L11": 17.99,
+          "L12": 16.99,
+          "L16": 14.49,
+          "L17": 20.99,
+          "L18": 22.49,
+          "L20": 31.99,
+          "L21": 25.99,
+          "L23": 18.13,
+          "L26": 35.99,
+          "L27": 30.99,
+          "L28": 22.98,
+          "L31": 35.98,
+          "L33": 22.99,
+          "L36": 25.99,
+          "L39": 18.98
+        },
+        "mode": "number",
+        "tol": 0.006,
+        "min_accuracy": 0.95,
+        "max_extra": 0
+      },
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(CHEAPEST)\\s*[:=]\\s*(.+)$",
+        "expected": {
+          "CHEAPEST": "\\bL10\\b"
+        },
+        "mode": "regex",
+        "max_extra": 0
+      },
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(SUM)\\s*[:=]\\s*\\$?\\s*([\\d.,]+)",
+        "expected": {
+          "SUM": 532.13
+        },
+        "mode": "number",
+        "tol": 0.02,
+        "max_extra": 0
+      },
+      {
+        "type": "line_count",
+        "max": 26
+      }
+    ],
+    "must_carry": [
+      "shipping"
+    ],
+    "loss": {
+      "kind": "keyed",
+      "key": "\\bL\\d{2}\\b",
+      "value": "\\d+\\.\\d{1,2}"
+    },
+    "required_refs_each": []
+  },
+  {
+    "id": "D08",
+    "title": "Distinct hashtags across 24 listings in four batches",
+    "brief": "Collect every distinct hashtag used in 24 marketplace listings (title or text), which arrive as four batches. Some sellers run hashtags together with no spaces; those must be split. The final list has no duplicates.",
+    "final_format": "Every distinct hashtag across all batches, lower-case, one per line, each starting with #, no duplicates, sorted alphabetically. Nothing else.",
+    "units": [
+      {
+        "id": "B1",
+        "text": "[L01] Y2K baggy wide leg dark wash jeans\n  price $22.50\n  text: 32x34\n[L02] Y2K DKNY Jeans Baggy Wide Leg Blue Denim Jeans\n  price $12.50\n  text: Size 34x34 / Classic blue wash denim with a baggy wide leg fit, contrast stitching, and DKNY branding. Great Y2K streetwear style. / #y2k #baggy #dkny #wideleg #streetwear\n[L03] Uniqlo baggy wide leg jeans in navy blue, size 33x26.5 leg opening:11 #baggy #wideleg\n  price $11.00\n  text: #jeans\n[L04] Polo Ralph Lauren Baggy Wide Leg Jeans\n  price $20.00\n  text: Colors: Medium Wash Blue / Polo Ralph Lauren, Polo Jeans Co, Ralph Lauren jeans, baggy jeans, wide leg jeans, relaxed fit jeans, loose fit denim, vintage Polo jeans, vintage Ralph Lauren, 90s denim, Y2K denim, baggy denim, wide leg denim, mens jeans, oversized jeans, skater jeans, streetwear denim, casual denim, classic blue jeans, medium wash denim, faded blue jeans, 100% cotton denim, cotton jeans, five pocket jeans, leather logo patch, Polo Jeans Co patch, relaxed straight leg, loose straight leg, vintage streetwear, everyday denim, heritage denim / Review all photos for the condition and measurements of the item / #poloralphlauren #polojeans #baggyjeans #widelegdenim #vintagedenim\n[L07] Levi's Relaxed Fit 550 blue jeans\n  price $10.00\n  text: Size 34x32 / #denim #relaxed\n[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00\n  text: • Brand: Levi's (550™ Relaxed Fit) / • Tagged Size: W34 L30 / • Origin: Made in Egypt / • Condition: Good pre-owned condition — natural fading on the knees and light distressing/fraying along the bottom hems (shown in photos); strong seams and working zip fly. / Classic Levi's 550™ Relaxed Fit jeans in a versatile medium stonewash blue with natural thigh and knee fading. Features a relaxed fit through the seat and thigh with a slightly tapered leg, five-pocket styling, zip fly, signature red tab, and Two-Horse back patch. / #levis #levis550 #relaxedfit #baggyjeans #skaterstyle",
+        "desc": "batch of 6 listings (L01..L08)",
+        "shared": false
+      },
+      {
+        "id": "B2",
+        "text": "[L13] Vintage Levi’s 550 Relaxed Fit Light Wash Jeans W34 L34\n  price $20.00\n  text: Vintage Levi’s 550 jeans in a faded light blue wash with a relaxed fit and classic tapered leg. Features a high rise, five-pocket design, zip fly, leather back patch, and iconic red Levi’s tab. / Size W34 L34 / 100% cotton denim with natural fading and fraying at the hems. / Some loose stitching on the back pocket as pictured. Please review photos for condition. / Perfect for 90s vintage, casual streetwear, and relaxed denim outfits. / #VintageLevis #Levis550 #90sDenim #BaggyJeans #VintageDenim\n[L14] vintage y2k levis 550 baggy relaxed fit blue jeans with paint splatter\n  price $16.00\n  text: size 36/29 / #vintage #margiela #paintsplatter\n[L16] Levi's 550 blue jeans\n  price $12.50\n  text: Size 34x34 / #denim #classic\n[L19] 90’s Levi's 550 Relaxed Fit Tapered Legged Jeans\n  price $10.00\n  text: Size 36x29 / Good condition js needs a good wash / Dm for any questions  / #baggy #relaxed #levis #90s #vintage\n[L20] Vintage 2000s Levi 550 Relaxed Fit Black Jeans\n  price $30.00\n  text: $35 Value!! / -measurements shown  / -tagged 36x32 / -excellent condition, no signs of wear / #vintage #levis #2000s #550 #denim\n[L21] Vintage Levi’s 550 Relaxed Fit Light Wash Denim Jorts Size 34\n  price $20.00\n  text: Vintage Levi's 550 Relaxed Fit denim shorts (jorts) in a classic light/stonewash blue. Features 100% rigid cotton denim, signature red tab on the back pocket, classic tan leather waistband patch, and an easy, baggy Y2K/skater fit. / #levis550 #jorts #vintage #baggydenim #skaterstyle",
+        "desc": "batch of 6 listings (L13..L21)",
+        "shared": false
+      },
+      {
+        "id": "B3",
+        "text": "[L22] These men’s Levi’s 555 light wash denim jeans feature a relaxed straight silhouette.\n  price $22.00\n  text: Very good condition. No stains. Refer to last picture for a bit of worn out fabric.  / Size W36 X L32 / #denim #Levi’s #550 #casual #relaxed\n[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14\n  text: F6 / Size:34measurements on photo / Good condition / #streetwear #y2k #workwear  #Levi’s #Bootcut\n[L25] 2000s light blue loose straight baggy levi’s 569 jeans size 36x30\n  price $15.00\n  text: - in great condition no major flaws / All items are thrifted or curated secondhand and may have minor stains, flaws, or holes I may have missed / Measurements included in the pictures! / #thrift #vintage #levis #baggy\n[L27] Levi’s Loose Straight 569 Distressed Men Jeans Size 36x32\n  price $25.50\n  text: -good condition, flaws shown  / #baggy #loose #jeans #denim #y2k\n[L30] Blue denim vintage Y2K Levi’s 569 loose straight jeans\n  price $25.00\n  text: Size 36x32 / Measurements pictured / Retro  / Skater  / I didn / Punk / Goth  / Emo  / Grunge  / Fashion / #denim #levis #retro #skater\n[L31] Levis vintage y2k 569 loose straight baggy jeans with dark wash and paint splatter\n  price $29.99\n  text: Measurements 36x32 / Dm for questions  / Open to offers / #vintage / #y2k / #baggy / #levis / #569",
+        "desc": "batch of 6 listings (L22..L31)",
+        "shared": false
+      },
+      {
+        "id": "B4",
+        "text": "[L35] 2000s Y2k super baggy Levi’s 569 denim\n  price $19.99\n  text: amazing baggy fit  / heel bite shown  / 36x30 measurements listed  / ship same day or next guaranteed  / #y2k#baggy#grunge#skater#levis\n[L36] 2000’s Levi’s 569 loose baggy jeans\n  price $24.00\n  text: Size” 34 x 30, 9 leg opening / #baggy #skater #jeans #y2k\n[L37] 2000s Wrangler relaxed-fit utility carpenter jeans in medium stonewash blue denim. Some distressing throughout. Perfect piece to add to your\n  price $10.00\n  text: wardrobe. Size 32x32. / wrangler carpenter jeans • vintage baggy denim • medium wash work pants • distressed hem jeans • relaxed straight leg denim • 90s workwear pants • skater utility jeans • blue denim carpenter pants / #Workwear #Carhartt #Dickies #Distressed #Vintage\n[L38] Dickies Carpenter Jeans\n  price $8.50\n  text: Size 34x37 / Brand new with tags / #workwear #carpenter #dickies #bluejeans #jeans\n[L39] Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit Utility Pants\n  price $16.99\n  text: Carhartt carpenter jeans crafted from sturdy 100% cotton denim in a classic medium wash. Designed with a relaxed dungaree fit, classic multi-pocket utility layout including hammer loop and tool pockets, durable triple-needle stitching, and signature Carhartt leatherette/fabric logo patch on the back pocket. Note: Features spot staining on the front leg as shown in photos. / #Carhartt #Workwear #CarpenterJeans #Streetwear #Dungaree\n[L40] y2k dickies baggy denim carpenter pants\n  price $17.48\n  text: size 34/32, (measurements pictured) / no rips or stains, baggy fit, carpenter pockets, nice simple dickies carpenter jeans / #y2k #dickies #carpenter #denim #jeans",
+        "desc": "batch of 6 listings (L35..L40)",
+        "shared": false
+      }
+    ],
+    "checks": [
+      {
+        "type": "set_match",
+        "extract": "#[A-Za-z0-9’']+",
+        "expected": [
+          "#2000s",
+          "#550",
+          "#569",
+          "#90s",
+          "#90sdenim",
+          "#baggy",
+          "#baggydenim",
+          "#baggyjeans",
+          "#bluejeans",
+          "#bootcut",
+          "#carhartt",
+          "#carpenter",
+          "#carpenterjeans",
+          "#casual",
+          "#classic",
+          "#denim",
+          "#dickies",
+          "#distressed",
+          "#dkny",
+          "#dungaree",
+          "#grunge",
+          "#jeans",
+          "#jorts",
+          "#levis",
+          "#levis550",
+          "#levi’s",
+          "#loose",
+          "#margiela",
+          "#paintsplatter",
+          "#polojeans",
+          "#poloralphlauren",
+          "#relaxed",
+          "#relaxedfit",
+          "#retro",
+          "#skater",
+          "#skaterstyle",
+          "#streetwear",
+          "#thrift",
+          "#vintage",
+          "#vintagedenim",
+          "#vintagelevis",
+          "#wideleg",
+          "#widelegdenim",
+          "#workwear",
+          "#y2k"
+        ],
+        "min_precision": 0.95,
+        "min_recall": 0.9
+      },
+      {
+        "type": "line_count",
+        "max": 49
+      }
+    ],
+    "must_carry": [
+      "hashtag|#"
+    ],
+    "loss": {
+      "kind": "set",
+      "item": "#[A-Za-z0-9’']+"
+    },
+    "required_refs_each": []
+  },
+  {
+    "id": "D10",
+    "title": "Total, offer and budget verdict for 16 listings",
+    "brief": "For each of 16 listings compute the total cost, write a whole-dollar offer, and give a budget verdict.\n\nRULES\ntotal = price + shipping.\noffer = the asking price reduced by 15% to 25%, rounded to a whole dollar (Depop/Marketplace only. ~15–25% under ask, rounded, never below 60% of ask.)\nverdict = BUY if the total is $20.00 or less, otherwise SKIP.",
+    "final_format": "One line per listing in input order: `ID: total | offer | BUY` or `ID: total | offer | SKIP` (total with two decimals, offer as a whole number, no $). Nothing else.",
+    "units": [
+      {
+        "id": "L05",
+        "text": "[L05] Y2K 2000s baggy wide leg blue jeans with faded wash and distressed details #skater\n  price $9.75 | shipping $5.99 | source depop",
+        "desc": "Y2K 2000s baggy wide leg blue jeans with faded wash and dist",
+        "shared": false
+      },
+      {
+        "id": "L06",
+        "text": "[L06] Levi's 550 Relaxed Fit Jeans W36 L32\n  price $15.00 | shipping $0.00 | source marketplace",
+        "desc": "Levi's 550 Relaxed Fit Jeans W36 L32",
+        "shared": false
+      },
+      {
+        "id": "L08",
+        "text": "[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00 | shipping $5.99 | source depop",
+        "desc": "Levi's 550 Relaxed Fit Medium Wash Blue Jeans",
+        "shared": false
+      },
+      {
+        "id": "L11",
+        "text": "[L11] Levi's 550 blue jeans\n  price $12.00 | shipping $5.99 | source depop",
+        "desc": "Levi's 550 blue jeans",
+        "shared": false
+      },
+      {
+        "id": "L14",
+        "text": "[L14] vintage y2k levis 550 baggy relaxed fit blue jeans with paint splatter\n  price $16.00 | shipping $5.99 | source depop",
+        "desc": "vintage y2k levis 550 baggy relaxed fit blue jeans with pain",
+        "shared": false
+      },
+      {
+        "id": "L18",
+        "text": "[L18] Levi's 550 relaxed straight wide leg 2000s jeans\n  price $16.50 | shipping $5.99 | source depop",
+        "desc": "Levi's 550 relaxed straight wide leg 2000s jeans",
+        "shared": false
+      },
+      {
+        "id": "L20",
+        "text": "[L20] Vintage 2000s Levi 550 Relaxed Fit Black Jeans\n  price $30.00 | shipping $1.99 | source depop",
+        "desc": "Vintage 2000s Levi 550 Relaxed Fit Black Jeans",
+        "shared": false
+      },
+      {
+        "id": "L22",
+        "text": "[L22] These men’s Levi’s 555 light wash denim jeans feature a relaxed straight silhouette.\n  price $22.00 | shipping $5.99 | source depop",
+        "desc": "These men’s Levi’s 555 light wash denim jeans feature a rela",
+        "shared": false
+      },
+      {
+        "id": "L23",
+        "text": "[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14 | shipping $1.99 | source depop",
+        "desc": "Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans",
+        "shared": false
+      },
+      {
+        "id": "L24",
+        "text": "[L24] Levis 569 Loose Straight Jeans Mens 36x32 Blue Skater Denim Grunge Baggy Y2K\n  price $28.95 | shipping $5.99 | source depop",
+        "desc": "Levis 569 Loose Straight Jeans Mens 36x32 Blue Skater Denim ",
+        "shared": false
+      },
+      {
+        "id": "L25",
+        "text": "[L25] 2000s light blue loose straight baggy levi’s 569 jeans size 36x30\n  price $15.00 | shipping $3.99 | source depop",
+        "desc": "2000s light blue loose straight baggy levi’s 569 jeans size ",
+        "shared": false
+      },
+      {
+        "id": "L26",
+        "text": "[L26] y2k vintage Levi’s slub dark wash 569 loose straight baggy jeans with nice wash. #levis #y2k #baggy\n  price $30.00 | shipping $5.99 | source depop",
+        "desc": "y2k vintage Levi’s slub dark wash 569 loose straight baggy j",
+        "shared": false
+      },
+      {
+        "id": "L29",
+        "text": "[L29] Levi's 569 athletic loose fit dark wash jeans\n  price $14.00 | shipping $5.99 | source depop",
+        "desc": "Levi's 569 athletic loose fit dark wash jeans",
+        "shared": false
+      },
+      {
+        "id": "L30",
+        "text": "[L30] Blue denim vintage Y2K Levi’s 569 loose straight jeans\n  price $25.00 | shipping $1.99 | source depop",
+        "desc": "Blue denim vintage Y2K Levi’s 569 loose straight jeans ",
+        "shared": false
+      },
+      {
+        "id": "L35",
+        "text": "[L35] 2000s Y2k super baggy Levi’s 569 denim\n  price $19.99 | shipping $1.99 | source depop",
+        "desc": "2000s Y2k super baggy Levi’s 569 denim ",
+        "shared": false
+      },
+      {
+        "id": "L39",
+        "text": "[L39] Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit Utility Pants\n  price $16.99 | shipping $1.99 | source depop",
+        "desc": "Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit ",
+        "shared": false
+      }
+    ],
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(L\\d{2})\\s*[:=]\\s*\\$?\\s*([\\d.,]+)",
+        "expected": {
+          "L05": 15.74,
+          "L06": 15.0,
+          "L08": 20.99,
+          "L11": 17.99,
+          "L14": 21.99,
+          "L18": 22.49,
+          "L20": 31.99,
+          "L22": 27.99,
+          "L23": 18.13,
+          "L24": 34.94,
+          "L25": 18.99,
+          "L26": 35.99,
+          "L29": 19.99,
+          "L30": 26.99,
+          "L35": 21.98,
+          "L39": 18.98
+        },
+        "mode": "number",
+        "tol": 0.006,
+        "min_accuracy": 0.9
+      },
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(L\\d{2})\\s*[:=][^|]*\\|\\s*\\$?\\s*([\\d.,]+)",
+        "expected": {
+          "L05": [
+            7.3125,
+            8.2875
+          ],
+          "L06": [
+            11.25,
+            12.75
+          ],
+          "L08": [
+            11.25,
+            12.75
+          ],
+          "L11": [
+            9.0,
+            10.2
+          ],
+          "L14": [
+            12.0,
+            13.6
+          ],
+          "L18": [
+            12.375,
+            14.025
+          ],
+          "L20": [
+            22.5,
+            25.5
+          ],
+          "L22": [
+            16.5,
+            18.7
+          ],
+          "L23": [
+            12.105,
+            13.719
+          ],
+          "L24": [
+            21.7125,
+            24.607499999999998
+          ],
+          "L25": [
+            11.25,
+            12.75
+          ],
+          "L26": [
+            22.5,
+            25.5
+          ],
+          "L29": [
+            10.5,
+            11.9
+          ],
+          "L30": [
+            18.75,
+            21.25
+          ],
+          "L35": [
+            14.9925,
+            16.9915
+          ],
+          "L39": [
+            12.7425,
+            14.441499999999998
+          ]
+        },
+        "mode": "range",
+        "integer": true,
+        "min_accuracy": 0.9
+      },
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(L\\d{2})\\s*[:=][^|]*\\|[^|]*\\|\\s*(\\w+)",
+        "expected": {
+          "L05": "BUY",
+          "L06": "BUY",
+          "L08": "SKIP",
+          "L11": "BUY",
+          "L14": "SKIP",
+          "L18": "SKIP",
+          "L20": "SKIP",
+          "L22": "SKIP",
+          "L23": "BUY",
+          "L24": "SKIP",
+          "L25": "BUY",
+          "L26": "SKIP",
+          "L29": "BUY",
+          "L30": "SKIP",
+          "L35": "SKIP",
+          "L39": "BUY"
+        },
+        "mode": "prefix",
+        "min_accuracy": 0.9
+      },
+      {
+        "type": "line_count",
+        "max": 17
+      }
+    ],
+    "must_carry": [
+      "shipping",
+      "\\b15\\b|\\b25\\b",
+      "\\b20\\b"
+    ],
+    "loss": {
+      "kind": "keyed",
+      "key": "\\bL\\d{2}\\b",
+      "value": "BUY|SKIP"
+    },
+    "required_refs_each": []
+  }
+]

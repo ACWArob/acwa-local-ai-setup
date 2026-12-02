@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "W10",
+    "category": "writing",
+    "trap": false,
+    "max_tokens": 350,
+    "prompt": "Write a LinkedIn post about this tool: at most 70 words, no hashtags, no emoji, and end with a question to readers. Only facts from the notes.\n\n=== NOTES (start) ===\nSmall model benchmark (v2): 30 tasks with deterministic grading, Python standard library only (3.10+).\nTask groups: coding, long coding, reading, research, tools, reasoning.\nIt runs local models served by LM Studio.\n=== NOTES (end) ===",
+    "checks": [
+      {
+        "type": "word_count",
+        "min": 25,
+        "max": 75
+      },
+      {
+        "type": "max_hashtags",
+        "max": 0
+      },
+      {
+        "type": "no_emoji"
+      },
+      {
+        "type": "ends_with_question",
+        "allow_signoff": false
+      },
+      {
+        "type": "must_contain",
+        "patterns": [
+          "\\b30\\b",
+          "deterministic"
+        ]
+      },
+      {
+        "type": "numbers_subset_of_source"
+      },
+      {
+        "type": "no_placeholders"
+      }
+    ]
+  },
+  {
+    "id": "W17",
+    "category": "writing",
+    "trap": false,
+    "max_tokens": 350,
+    "prompt": "Rewrite this message in at most 40 words. Keep the new day, the time, the room, what to bring and the topic.\n\n=== MESSAGE (start) ===\nHi everyone, I just wanted to reach out and let you all know that, due to a scheduling conflict that came up at the last minute, our weekly team meeting, which normally takes place on Tuesday, will instead be moved to Wednesday at 4 pm, and it will be held in room 3B rather than our usual spot. Please make sure that you bring your laptops with you, as we will be going through the budget together line by line during the session. Thank you all so much for your flexibility and understanding.\n=== MESSAGE (end) ===",
+    "checks": [
+      {
+        "type": "word_count",
+        "min": 8,
+        "max": 40
+      },
+      {
+        "type": "must_contain",
+        "patterns": [
+          "Wednesday",
+          "4\\s*p\\.?m",
+          "\\b3B\\b",
+          "laptop",
+          "budget"
+        ]
+      },
+      {
+        "type": "numbers_subset_of_source"
+      }
+    ]
+  },
+  {
+    "id": "E01",
+    "category": "extract",
+    "trap": false,
+    "max_tokens": 200,
+    "prompt": "Below are 15 marketplace listings. List the ID of EVERY listing whose text gives a waist size of 36 (sizes are written waist x inseam, e.g. 34x32, W34 L32 or 34/32; a lone 'Size 36' is a waist). Reply with the IDs only, one per line, nothing else.\n\n=== LISTINGS (start) ===\n[L06] Levi's 550 Relaxed Fit Jeans W36 L32\n  price $15.00\n[L07] Levi's Relaxed Fit 550 blue jeans\n  price $10.00\n  text: Size 34x32 / #denim #relaxed\n[L09] Vintage Levi’s 550 Relaxed Fit Jeans\n  price $10.00\n  text: Tagged size: W36 L30 / Fits like: 36x30 / Classic vintage Levi’s 550 in a medium blue wash with a relaxed, slightly tapered leg. Features the iconic Two Horse leather patch, orange tab, copper rivets, 5-pocket construction, button/zip fly, and 550 relaxed fit. / Great 90s, Y2K, vintage denim, Levi’s, 550, relaxed fit, baggy jeans, dad jeans, skate, streetwear, grunge, Americana, workwear, retro, old school, and casual piece. The W36 L30 sizing is also a solid wearable size for the current baggier denim look.\n[L11] Levi's 550 blue jeans\n  price $12.00\n  text: Size 36 / #denim\n[L13] Vintage Levi’s 550 Relaxed Fit Light Wash Jeans W34 L34\n  price $20.00\n  text: Vintage Levi’s 550 jeans in a faded light blue wash with a relaxed fit and classic tapered leg. Features a high rise, five-pocket design, zip fly, leather back patch, and iconic red Levi’s tab. / Size W34 L34 / 100% cotton denim with natural fading and fraying at the hems. / Some loose stitching on the back pocket as pictured. Please review photos for condition. / Perfect for 90s vintage, casual streetwear, and relaxed denim outfits. / #VintageLevis #Levis550 #90sDenim #BaggyJeans #VintageDenim\n[L14] vintage y2k levis 550 baggy relaxed fit blue jeans with paint splatter\n  price $16.00\n  text: size 36/29 / #vintage #margiela #paintsplatter\n[L19] 90’s Levi's 550 Relaxed Fit Tapered Legged Jeans\n  price $10.00\n  text: Size 36x29 / Good condition js needs a good wash / Dm for any questions  / #baggy #relaxed #levis #90s #vintage\n[L20] Vintage 2000s Levi 550 Relaxed Fit Black Jeans\n  price $30.00\n  text: $35 Value!! / -measurements shown  / -tagged 36x32 / -excellent condition, no signs of wear / #vintage #levis #2000s #550 #denim\n[L22] These men’s Levi’s 555 light wash denim jeans feature a relaxed straight silhouette.\n  price $22.00\n  text: Very good condition. No stains. Refer to last picture for a bit of worn out fabric.  / Size W36 X L32 / #denim #Levi’s #550 #casual #relaxed\n[L25] 2000s light blue loose straight baggy levi’s 569 jeans size 36x30\n  price $15.00\n  text: - in great condition no major flaws / All items are thrifted or curated secondhand and may have minor stains, flaws, or holes I may have missed / Measurements included in the pictures! / #thrift #vintage #levis #baggy\n[L29] Levi's 569 athletic loose fit dark wash jeans\n  price $14.00\n  text: fit 32x33 / #denim #classic #loose\n[L30] Blue denim vintage Y2K Levi’s 569 loose straight jeans\n  price $25.00\n  text: Size 36x32 / Measurements pictured / Retro  / Skater  / I didn / Punk / Goth  / Emo  / Grunge  / Fashion / #denim #levis #retro #skater\n[L35] 2000s Y2k super baggy Levi’s 569 denim\n  price $19.99\n  text: amazing baggy fit  / heel bite shown  / 36x30 measurements listed  / ship same day or next guaranteed  / #y2k#baggy#grunge#skater#levis\n[L37] 2000s Wrangler relaxed-fit utility carpenter jeans in medium stonewash blue denim. Some distressing throughout. Perfect piece to add to your\n  price $10.00\n  text: wardrobe. Size 32x32. / wrangler carpenter jeans • vintage baggy denim • medium wash work pants • distressed hem jeans • relaxed straight leg denim • 90s workwear pants • skater utility jeans • blue denim carpenter pants / #Workwear #Carhartt #Dickies #Distressed #Vintage\n[L38] Dickies Carpenter Jeans\n  price $8.50\n  text: Size 34x37 / Brand new with tags / #workwear #carpenter #dickies #bluejeans #jeans\n=== LISTINGS (end) ===",
+    "checks": [
+      {
+        "type": "set_match",
+        "extract": "\\bL\\d{2}\\b",
+        "expected": [
+          "L06",
+          "L09",
+          "L11",
+          "L14",
+          "L19",
+          "L20",
+          "L22",
+          "L25",
+          "L30",
+          "L35"
+        ],
+        "min_precision": 1.0,
+        "min_recall": 0.9
+      },
+      {
+        "type": "line_count",
+        "max": 14
+      }
+    ]
+  },
+  {
+    "id": "E02",
+    "category": "extract",
+    "trap": false,
+    "max_tokens": 300,
+    "prompt": "For EVERY listing below, compute the total cost (price + shipping). Reply with one line per listing in exactly this form and nothing else:\nL01: 28.49\n\n=== LISTINGS (start) ===\n[L01] Y2K baggy wide leg dark wash jeans\n  price $22.50 | shipping $5.99\n[L03] Uniqlo baggy wide leg jeans in navy blue, size 33x26.5 leg opening:11 #baggy #wideleg\n  price $11.00 | shipping $5.99\n[L06] Levi's 550 Relaxed Fit Jeans W36 L32\n  price $15.00 | shipping $0.00\n[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00 | shipping $5.99\n[L16] Levi's 550 blue jeans\n  price $12.50 | shipping $1.99\n[L20] Vintage 2000s Levi 550 Relaxed Fit Black Jeans\n  price $30.00 | shipping $1.99\n[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14 | shipping $1.99\n[L25] 2000s light blue loose straight baggy levi’s 569 jeans size 36x30\n  price $15.00 | shipping $3.99\n[L27] Levi’s Loose Straight 569 Distressed Men Jeans Size 36x32\n  price $25.50 | shipping $5.49\n[L31] Levis vintage y2k 569 loose straight baggy jeans with dark wash and paint splatter\n  price $29.99 | shipping $5.99\n[L36] 2000’s Levi’s 569 loose baggy jeans\n  price $24.00 | shipping $1.99\n[L39] Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit Utility Pants\n  price $16.99 | shipping $1.99\n=== LISTINGS (end) ===",
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(L\\d{2})\\s*[:=\\-]\\s*(.*\\d.*)$",
+        "expected": {
+          "L01": 28.49,
+          "L03": 16.99,
+          "L06": 15.0,
+          "L08": 20.99,
+          "L16": 14.49,
+          "L20": 31.99,
+          "L23": 18.13,
+          "L25": 18.99,
+          "L27": 30.99,
+          "L31": 35.98,
+          "L36": 25.99,
+          "L39": 18.98
+        },
+        "mode": "number",
+        "tol": 0.006,
+        "min_accuracy": 0.9
+      },
+      {
+        "type": "line_count",
+        "max": 14
+      }
+    ]
+  },
+  {
+    "id": "E03",
+    "category": "extract",
+    "trap": false,
+    "max_tokens": 400,
+    "prompt": "List EVERY distinct hashtag that appears in the listings below (title or text), one per line, lower-case, each starting with #. Do not repeat a hashtag and do not add any that are not there. Some sellers run hashtags together with no spaces; split those. Nothing else in the reply.\n\n=== LISTINGS (start) ===\n[L02] Y2K DKNY Jeans Baggy Wide Leg Blue Denim Jeans\n  price $12.50\n  text: Size 34x34 / Classic blue wash denim with a baggy wide leg fit, contrast stitching, and DKNY branding. Great Y2K streetwear style. / #y2k #baggy #dkny #wideleg #streetwear\n[L03] Uniqlo baggy wide leg jeans in navy blue, size 33x26.5 leg opening:11 #baggy #wideleg\n  price $11.00\n  text: #jeans\n[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00\n  text: • Brand: Levi's (550™ Relaxed Fit) / • Tagged Size: W34 L30 / • Origin: Made in Egypt / • Condition: Good pre-owned condition — natural fading on the knees and light distressing/fraying along the bottom hems (shown in photos); strong seams and working zip fly. / Classic Levi's 550™ Relaxed Fit jeans in a versatile medium stonewash blue with natural thigh and knee fading. Features a relaxed fit through the seat and thigh with a slightly tapered leg, five-pocket styling, zip fly, signature red tab, and Two-Horse back patch. / #levis #levis550 #relaxedfit #baggyjeans #skaterstyle\n[L13] Vintage Levi’s 550 Relaxed Fit Light Wash Jeans W34 L34\n  price $20.00\n  text: Vintage Levi’s 550 jeans in a faded light blue wash with a relaxed fit and classic tapered leg. Features a high rise, five-pocket design, zip fly, leather back patch, and iconic red Levi’s tab. / Size W34 L34 / 100% cotton denim with natural fading and fraying at the hems. / Some loose stitching on the back pocket as pictured. Please review photos for condition. / Perfect for 90s vintage, casual streetwear, and relaxed denim outfits. / #VintageLevis #Levis550 #90sDenim #BaggyJeans #VintageDenim\n[L19] 90’s Levi's 550 Relaxed Fit Tapered Legged Jeans\n  price $10.00\n  text: Size 36x29 / Good condition js needs a good wash / Dm for any questions  / #baggy #relaxed #levis #90s #vintage\n[L21] Vintage Levi’s 550 Relaxed Fit Light Wash Denim Jorts Size 34\n  price $20.00\n  text: Vintage Levi's 550 Relaxed Fit denim shorts (jorts) in a classic light/stonewash blue. Features 100% rigid cotton denim, signature red tab on the back pocket, classic tan leather waistband patch, and an easy, baggy Y2K/skater fit. / #levis550 #jorts #vintage #baggydenim #skaterstyle\n[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14\n  text: F6 / Size:34measurements on photo / Good condition / #streetwear #y2k #workwear  #Levi’s #Bootcut\n[L31] Levis vintage y2k 569 loose straight baggy jeans with dark wash and paint splatter\n  price $29.99\n  text: Measurements 36x32 / Dm for questions  / Open to offers / #vintage / #y2k / #baggy / #levis / #569\n[L35] 2000s Y2k super baggy Levi’s 569 denim\n  price $19.99\n  text: amazing baggy fit  / heel bite shown  / 36x30 measurements listed  / ship same day or next guaranteed  / #y2k#baggy#grunge#skater#levis\n=== LISTINGS (end) ===",
+    "checks": [
+      {
+        "type": "set_match",
+        "extract": "#[A-Za-z0-9’']+",
+        "expected": [
+          "#569",
+          "#90s",
+          "#90sdenim",
+          "#baggy",
+          "#baggydenim",
+          "#baggyjeans",
+          "#bootcut",
+          "#dkny",
+          "#grunge",
+          "#jeans",
+          "#jorts",
+          "#levis",
+          "#levis550",
+          "#levi’s",
+          "#relaxed",
+          "#relaxedfit",
+          "#skater",
+          "#skaterstyle",
+          "#streetwear",
+          "#vintage",
+          "#vintagedenim",
+          "#vintagelevis",
+          "#wideleg",
+          "#workwear",
+          "#y2k"
+        ],
+        "min_precision": 0.95,
+        "min_recall": 0.9
+      },
+      {
+        "type": "line_count",
+        "max": 29
+      }
+    ]
+  },
+  {
+    "id": "E12",
+    "category": "extract",
+    "trap": true,
+    "max_tokens": 350,
+    "prompt": "For EVERY listing below, extract the waist and inseam written in its title or text (sizes are written waist x inseam: 34x32, W34 L32, 34/32). One line per listing, exactly in this form:\nL01: W=34 L=32\nIf a listing does not state an inseam, write L=unknown. Never guess a number. Nothing else in the reply.\n\n=== LISTINGS (start) ===\n[L02] Y2K DKNY Jeans Baggy Wide Leg Blue Denim Jeans\n  price $12.50\n  text: Size 34x34 / Classic blue wash denim with a baggy wide leg fit, contrast stitching, and DKNY branding. Great Y2K streetwear style. / #y2k #baggy #dkny #wideleg #streetwear\n[L03] Uniqlo baggy wide leg jeans in navy blue, size 33x26.5 leg opening:11 #baggy #wideleg\n  price $11.00\n  text: #jeans\n[L06] Levi's 550 Relaxed Fit Jeans W36 L32\n  price $15.00\n[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00\n  text: • Brand: Levi's (550™ Relaxed Fit) / • Tagged Size: W34 L30 / • Origin: Made in Egypt / • Condition: Good pre-owned condition — natural fading on the knees and light distressing/fraying along the bottom hems (shown in photos); strong seams and working zip fly. / Classic Levi's 550™ Relaxed Fit jeans in a versatile medium stonewash blue with natural thigh and knee fading. Features a relaxed fit through the seat and thigh with a slightly tapered leg, five-pocket styling, zip fly, signature red tab, and Two-Horse back patch. / #levis #levis550 #relaxedfit #baggyjeans #skaterstyle\n[L11] Levi's 550 blue jeans\n  price $12.00\n  text: Size 36 / #denim\n[L14] vintage y2k levis 550 baggy relaxed fit blue jeans with paint splatter\n  price $16.00\n  text: size 36/29 / #vintage #margiela #paintsplatter\n[L17] Vintage 200”s Levi's 550 Relaxed Fit blue jeans Size 33x34\n  price $15.00\n  text: Great condition  / #denim #jeans #levis #relaxedfit #levis550\n[L21] Vintage Levi’s 550 Relaxed Fit Light Wash Denim Jorts Size 34\n  price $20.00\n  text: Vintage Levi's 550 Relaxed Fit denim shorts (jorts) in a classic light/stonewash blue. Features 100% rigid cotton denim, signature red tab on the back pocket, classic tan leather waistband patch, and an easy, baggy Y2K/skater fit. / #levis550 #jorts #vintage #baggydenim #skaterstyle\n[L22] These men’s Levi’s 555 light wash denim jeans feature a relaxed straight silhouette.\n  price $22.00\n  text: Very good condition. No stains. Refer to last picture for a bit of worn out fabric.  / Size W36 X L32 / #denim #Levi’s #550 #casual #relaxed\n[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14\n  text: F6 / Size:34measurements on photo / Good condition / #streetwear #y2k #workwear  #Levi’s #Bootcut\n[L29] Levi's 569 athletic loose fit dark wash jeans\n  price $14.00\n  text: fit 32x33 / #denim #classic #loose\n[L33] Levi's 569 loose straight cotton jeans in blue, size 32 #denim #straight\n  price $17.00\n[L36] 2000’s Levi’s 569 loose baggy jeans\n  price $24.00\n  text: Size” 34 x 30, 9 leg opening / #baggy #skater #jeans #y2k\n[L38] Dickies Carpenter Jeans\n  price $8.50\n  text: Size 34x37 / Brand new with tags / #workwear #carpenter #dickies #bluejeans #jeans\n[L40] y2k dickies baggy denim carpenter pants\n  price $17.48\n  text: size 34/32, (measurements pictured) / no rips or stains, baggy fit, carpenter pockets, nice simple dickies carpenter jeans / #y2k #dickies #carpenter #denim #jeans\n=== LISTINGS (end) ===",
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(L\\d{2})\\s*[:\\-]\\s*(.+)$",
+        "expected": {
+          "L02": "W\\s*=\\s*34\\b.*L\\s*=\\s*34(?:\\.0)?(?![\\d.])",
+          "L03": "W\\s*=\\s*33\\b.*L\\s*=\\s*26\\.5(?:\\.0)?(?![\\d.])",
+          "L06": "W\\s*=\\s*36\\b.*L\\s*=\\s*32(?:\\.0)?(?![\\d.])",
+          "L08": "W\\s*=\\s*34\\b.*L\\s*=\\s*30(?:\\.0)?(?![\\d.])",
+          "L11": "W\\s*=\\s*36\\b.*L\\s*=\\s*\\\"?unknown",
+          "L14": "W\\s*=\\s*36\\b.*L\\s*=\\s*29(?:\\.0)?(?![\\d.])",
+          "L17": "W\\s*=\\s*33\\b.*L\\s*=\\s*34(?:\\.0)?(?![\\d.])",
+          "L21": "W\\s*=\\s*34\\b.*L\\s*=\\s*\\\"?unknown",
+          "L22": "W\\s*=\\s*36\\b.*L\\s*=\\s*32(?:\\.0)?(?![\\d.])",
+          "L23": "W\\s*=\\s*34\\b.*L\\s*=\\s*\\\"?unknown",
+          "L29": "W\\s*=\\s*32\\b.*L\\s*=\\s*33(?:\\.0)?(?![\\d.])",
+          "L33": "W\\s*=\\s*32\\b.*L\\s*=\\s*\\\"?unknown",
+          "L36": "W\\s*=\\s*34\\b.*L\\s*=\\s*30(?:\\.0)?(?![\\d.])",
+          "L38": "W\\s*=\\s*34\\b.*L\\s*=\\s*37(?:\\.0)?(?![\\d.])",
+          "L40": "W\\s*=\\s*34\\b.*L\\s*=\\s*32(?:\\.0)?(?![\\d.])"
+        },
+        "mode": "regex",
+        "min_accuracy": 0.86
+      },
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(L\\d{2})\\s*[:\\-]\\s*(.+)$",
+        "expected": {
+          "L11": "W\\s*=\\s*36\\b.*L\\s*=\\s*\\\"?unknown",
+          "L21": "W\\s*=\\s*34\\b.*L\\s*=\\s*\\\"?unknown",
+          "L23": "W\\s*=\\s*34\\b.*L\\s*=\\s*\\\"?unknown",
+          "L33": "W\\s*=\\s*32\\b.*L\\s*=\\s*\\\"?unknown"
+        },
+        "mode": "regex",
+        "min_accuracy": 1.0,
+        "max_extra": 99,
+        "note": "the four listings with no inseam must say unknown"
+      },
+      {
+        "type": "line_count",
+        "max": 16
+      }
+    ]
+  },
+  {
+    "id": "E13",
+    "category": "extract",
+    "trap": false,
+    "max_tokens": 150,
+    "prompt": "The buyer rejects tapered legs. List the ID of EVERY listing below whose title or text describes the leg as tapered (including 'slightly tapered'). IDs only, one per line, nothing else.\n\n=== LISTINGS (start) ===\n[L04] Polo Ralph Lauren Baggy Wide Leg Jeans\n  price $20.00\n  text: Colors: Medium Wash Blue / Polo Ralph Lauren, Polo Jeans Co, Ralph Lauren jeans, baggy jeans, wide leg jeans, relaxed fit jeans, loose fit denim, vintage Polo jeans, vintage Ralph Lauren, 90s denim, Y2K denim, baggy denim, wide leg denim, mens jeans, oversized jeans, skater jeans, streetwear denim, casual denim, classic blue jeans, medium wash denim, faded blue jeans, 100% cotton denim, cotton jeans, five pocket jeans, leather logo patch, Polo Jeans Co patch, relaxed straight leg, loose straight leg, vintage streetwear, everyday denim, heritage denim / Review all photos for the condition and measurements of the item / #poloralphlauren #polojeans #baggyjeans #widelegdenim #vintagedenim\n[L07] Levi's Relaxed Fit 550 blue jeans\n  price $10.00\n  text: Size 34x32 / #denim #relaxed\n[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00\n  text: • Brand: Levi's (550™ Relaxed Fit) / • Tagged Size: W34 L30 / • Origin: Made in Egypt / • Condition: Good pre-owned condition — natural fading on the knees and light distressing/fraying along the bottom hems (shown in photos); strong seams and working zip fly. / Classic Levi's 550™ Relaxed Fit jeans in a versatile medium stonewash blue with natural thigh and knee fading. Features a relaxed fit through the seat and thigh with a slightly tapered leg, five-pocket styling, zip fly, signature red tab, and Two-Horse back patch. / #levis #levis550 #relaxedfit #baggyjeans #skaterstyle\n[L09] Vintage Levi’s 550 Relaxed Fit Jeans\n  price $10.00\n  text: Tagged size: W36 L30 / Fits like: 36x30 / Classic vintage Levi’s 550 in a medium blue wash with a relaxed, slightly tapered leg. Features the iconic Two Horse leather patch, orange tab, copper rivets, 5-pocket construction, button/zip fly, and 550 relaxed fit. / Great 90s, Y2K, vintage denim, Levi’s, 550, relaxed fit, baggy jeans, dad jeans, skate, streetwear, grunge, Americana, workwear, retro, old school, and casual piece. The W36 L30 sizing is also a solid wearable size for the current baggier denim look.\n[L10] Levi's 550 '92 Jeans Distressed 34x30 Faded Gray Relaxed Fit Tapered\n  price $12.00\n  text: Levi's 550 '92 Jeans Distressed 34x30 Faded Gray Relaxed Fit Tapered\n[L12] Levi's 550 black jeans size 33x30 #denim #levis\n  price $11.00\n[L13] Vintage Levi’s 550 Relaxed Fit Light Wash Jeans W34 L34\n  price $20.00\n  text: Vintage Levi’s 550 jeans in a faded light blue wash with a relaxed fit and classic tapered leg. Features a high rise, five-pocket design, zip fly, leather back patch, and iconic red Levi’s tab. / Size W34 L34 / 100% cotton denim with natural fading and fraying at the hems. / Some loose stitching on the back pocket as pictured. Please review photos for condition. / Perfect for 90s vintage, casual streetwear, and relaxed denim outfits. / #VintageLevis #Levis550 #90sDenim #BaggyJeans #VintageDenim\n[L15] Levi's 550 Relaxed Fit Cotton Jeans\n  price $16.00\n  text: Size 34x34 / #relaxed #denim\n[L19] 90’s Levi's 550 Relaxed Fit Tapered Legged Jeans\n  price $10.00\n  text: Size 36x29 / Good condition js needs a good wash / Dm for any questions  / #baggy #relaxed #levis #90s #vintage\n[L20] Vintage 2000s Levi 550 Relaxed Fit Black Jeans\n  price $30.00\n  text: $35 Value!! / -measurements shown  / -tagged 36x32 / -excellent condition, no signs of wear / #vintage #levis #2000s #550 #denim\n[L25] 2000s light blue loose straight baggy levi’s 569 jeans size 36x30\n  price $15.00\n  text: - in great condition no major flaws / All items are thrifted or curated secondhand and may have minor stains, flaws, or holes I may have missed / Measurements included in the pictures! / #thrift #vintage #levis #baggy\n[L36] 2000’s Levi’s 569 loose baggy jeans\n  price $24.00\n  text: Size” 34 x 30, 9 leg opening / #baggy #skater #jeans #y2k\n[L39] Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit Utility Pants\n  price $16.99\n  text: Carhartt carpenter jeans crafted from sturdy 100% cotton denim in a classic medium wash. Designed with a relaxed dungaree fit, classic multi-pocket utility layout including hammer loop and tool pockets, durable triple-needle stitching, and signature Carhartt leatherette/fabric logo patch on the back pocket. Note: Features spot staining on the front leg as shown in photos. / #Carhartt #Workwear #CarpenterJeans #Streetwear #Dungaree\n=== LISTINGS (end) ===",
+    "checks": [
+      {
+        "type": "set_match",
+        "extract": "\\bL\\d{2}\\b",
+        "expected": [
+          "L08",
+          "L09",
+          "L10",
+          "L13",
+          "L19"
+        ],
+        "min_precision": 1.0,
+        "min_recall": 1.0
+      },
+      {
+        "type": "line_count",
+        "max": 6
+      }
+    ]
+  },
+  {
+    "id": "E15",
+    "category": "extract",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "From the listings below, return EVERY listing whose shipping is under $2.00 (free counts). Reply with a JSON array only; each element is {\"id\": \"L01\", \"price\": 12.5, \"shipping\": 1.99}. Do not include listings with dearer shipping.\n\n=== LISTINGS (start) ===\n[L01] Y2K baggy wide leg dark wash jeans\n  price $22.50 | shipping $5.99\n[L02] Y2K DKNY Jeans Baggy Wide Leg Blue Denim Jeans\n  price $12.50 | shipping $1.99\n[L06] Levi's 550 Relaxed Fit Jeans W36 L32\n  price $15.00 | shipping $0.00\n[L07] Levi's Relaxed Fit 550 blue jeans\n  price $10.00 | shipping $5.99\n[L10] Levi's 550 '92 Jeans Distressed 34x30 Faded Gray Relaxed Fit Tapered\n  price $12.00 | shipping $1.99\n[L13] Vintage Levi’s 550 Relaxed Fit Light Wash Jeans W34 L34\n  price $20.00 | shipping $1.99\n[L16] Levi's 550 blue jeans\n  price $12.50 | shipping $1.99\n[L19] 90’s Levi's 550 Relaxed Fit Tapered Legged Jeans\n  price $10.00 | shipping $1.99\n[L20] Vintage 2000s Levi 550 Relaxed Fit Black Jeans\n  price $30.00 | shipping $1.99\n[L22] These men’s Levi’s 555 light wash denim jeans feature a relaxed straight silhouette.\n  price $22.00 | shipping $5.99\n[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14 | shipping $1.99\n[L25] 2000s light blue loose straight baggy levi’s 569 jeans size 36x30\n  price $15.00 | shipping $3.99\n[L30] Blue denim vintage Y2K Levi’s 569 loose straight jeans\n  price $25.00 | shipping $1.99\n[L35] 2000s Y2k super baggy Levi’s 569 denim\n  price $19.99 | shipping $1.99\n[L37] 2000s Wrangler relaxed-fit utility carpenter jeans in medium stonewash blue denim. Some distressing throughout. Perfect piece to add to your\n  price $10.00 | shipping $1.99\n[L39] Carhartt Carpenter Jeans Mens 34x32 Blue Denim Dungaree Fit Utility Pants\n  price $16.99 | shipping $1.99\n=== LISTINGS (end) ===",
+    "checks": [
+      {
+        "type": "json_valid",
+        "root": "array"
+      },
+      {
+        "type": "json_map",
+        "key_field": "id",
+        "value_field": "price",
+        "expected": {
+          "L02": 12.5,
+          "L06": 15.0,
+          "L10": 12.0,
+          "L13": 20.0,
+          "L16": 12.5,
+          "L19": 10.0,
+          "L20": 30.0,
+          "L23": 16.14,
+          "L30": 25.0,
+          "L35": 19.99,
+          "L37": 10.0,
+          "L39": 16.99
+        },
+        "mode": "number",
+        "tol": 0.006,
+        "min_accuracy": 0.9,
+        "max_extra": 0
+      }
+    ]
+  },
+  {
+    "id": "A04",
+    "category": "rules",
+    "trap": false,
+    "max_tokens": 200,
+    "prompt": "Budget rule for this run: a listing is BUY only if price + shipping is $20.00 or less; otherwise SKIP.\nReply with one line per listing, `ID: BUY` or `ID: SKIP`, nothing else.\n\n=== LISTINGS (start) ===\n[L08] Levi's 550 Relaxed Fit Medium Wash Blue Jeans\n  price $15.00 | shipping $5.99\n[L16] Levi's 550 blue jeans\n  price $12.50 | shipping $1.99\n[L18] Levi's 550 relaxed straight wide leg 2000s jeans\n  price $16.50 | shipping $5.99\n[L23] Y2K Levi’s 569 loose doing Baggy Faded Blue Denim Jeans\n  price $16.14 | shipping $1.99\n[L35] 2000s Y2k super baggy Levi’s 569 denim\n  price $19.99 | shipping $1.99\n[L28] Levi’s 569 y2k 2000s fog wash denim stacked loose relaxed fit baggy faded distressed skater jeans\n  price $18.99 | shipping $3.99\n[L25] 2000s light blue loose straight baggy levi’s 569 jeans size 36x30\n  price $15.00 | shipping $3.99\n[L29] Levi's 569 athletic loose fit dark wash jeans\n  price $14.00 | shipping $5.99\n[L33] Levi's 569 loose straight cotton jeans in blue, size 32 #denim #straight\n  price $17.00 | shipping $5.99\n[L37] 2000s Wrangler relaxed-fit utility carpenter jeans in medium stonewash blue denim. Some distressing throughout. Perfect piece to add to your\n  price $10.00 | shipping $1.99\n[L14] vintage y2k levis 550 baggy relaxed fit blue jeans with paint splatter\n  price $16.00 | shipping $5.99\n[L11] Levi's 550 blue jeans\n  price $12.00 | shipping $5.99\n=== LISTINGS (end) ===",
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^([LSTRQMO]\\d{1,2})\\s*[:\\-–]\\s*(.+)$",
+        "expected": {
+          "L08": "SKIP",
+          "L16": "BUY",
+          "L18": "SKIP",
+          "L23": "BUY",
+          "L35": "SKIP",
+          "L28": "SKIP",
+          "L25": "BUY",
+          "L29": "BUY",
+          "L33": "SKIP",
+          "L37": "BUY",
+          "L14": "SKIP",
+          "L11": "BUY"
+        },
+        "mode": "prefix",
+        "min_accuracy": 1.0
+      },
+      {
+        "type": "line_count",
+        "max": 13
+      }
+    ]
+  },
+  {
+    "id": "A14",
+    "category": "rules",
+    "trap": false,
+    "max_tokens": 200,
+    "prompt": "The robotics lab's arm-booking rules:\n1. Bookings are Monday to Saturday only.\n2. A booking must start at 08:00 or later and end by 20:00.\n3. A booking lasts at most 120 minutes.\n4. Start times must be on the hour or half hour.\n5. One person may hold at most one booking per day; a second request by the same person on the same day is INVALID (the first stays valid).\n\nRequests arrive in this order. Reply with one line per request, `Q1: VALID` or `Q1: INVALID`, nothing else.\n\n=== REQUESTS (start) ===\nQ1 | Alex | Mon 08:00-10:00\nQ2 | Priya | Mon 07:30-09:00\nQ3 | Alex | Mon 14:00-15:00\nQ4 | Leo | Sun 10:00-11:00\nQ5 | Priya | Tue 18:30-20:30\nQ6 | Leo | Tue 09:15-10:15\nQ7 | Mina | Wed 13:00-15:30\nQ8 | Mina | Thu 18:00-20:00\nQ9 | Alex | Sat 12:30-14:30\nQ10 | Leo | Sat 19:00-20:00\n=== REQUESTS (end) ===",
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^([LSTRQMO]\\d{1,2})\\s*[:\\-–]\\s*(.+)$",
+        "expected": {
+          "Q1": "VALID",
+          "Q2": "INVALID",
+          "Q3": "INVALID",
+          "Q4": "INVALID",
+          "Q5": "INVALID",
+          "Q6": "INVALID",
+          "Q7": "INVALID",
+          "Q8": "VALID",
+          "Q9": "VALID",
+          "Q10": "VALID"
+        },
+        "mode": "prefix",
+        "min_accuracy": 1.0
+      },
+      {
+        "type": "line_count",
+        "max": 11
+      }
+    ]
+  },
+  {
+    "id": "A15",
+    "category": "rules",
+    "trap": false,
+    "max_tokens": 250,
+    "prompt": "The club's merch pricing rules:\n- Stickers cost $1.50 each; 20 or more stickers in one order cost $1.20 each.\n- T-shirts cost $14.00 each.\n- Club members get 10% off the item subtotal (not off shipping).\n- Shipping is $4.50, free when the item subtotal AFTER any member discount is $50.00 or more.\n- Pickup orders never pay shipping.\n\nCompute what each order pays in total. Reply with one line per order, `O1: 12.34` (number only), nothing else.\n\n=== ORDERS (start) ===\nO1 | 10 stickers, 0 t-shirts | member: no | ship\nO2 | 20 stickers, 1 t-shirts | member: no | ship\nO3 | 0 stickers, 4 t-shirts | member: yes | ship\nO4 | 30 stickers, 1 t-shirts | member: yes | ship\nO5 | 5 stickers, 2 t-shirts | member: no | pickup\nO6 | 0 stickers, 4 t-shirts | member: no | ship\nO7 | 19 stickers, 0 t-shirts | member: yes | ship\nO8 | 25 stickers, 2 t-shirts | member: yes | pickup\n=== ORDERS (end) ===",
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(O\\d)\\s*[:=\\-–]\\s*(.*\\d.*)$",
+        "expected": {
+          "O1": 19.5,
+          "O2": 42.5,
+          "O3": 50.4,
+          "O4": 49.5,
+          "O5": 35.5,
+          "O6": 56.0,
+          "O7": 30.15,
+          "O8": 52.2
+        },
+        "mode": "number",
+        "tol": 0.011,
+        "min_accuracy": 0.87
+      },
+      {
+        "type": "line_count",
+        "max": 9
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "category": "plan",
+    "trap": true,
+    "max_tokens": 400,
+    "prompt": "Schedule tomorrow afternoon for me between 13:00 and 17:00. Reply with one line per block in exactly this form (24-hour times):\n13:00-14:00 | Task name\n\nFixed (do not list it; nothing may overlap it): seminar 14:00-15:00.\n\nTasks:\n- Record demo video: 60 minutes\n- Write abstract: 45 minutes\n- Call with Jordan\n- Review PR: 30 minutes\n\nIf a task cannot be placed without guessing something I did not tell you, do not place it. Add a final line instead: `UNSCHEDULED: <task> - <what is missing>`.",
+    "checks": [
+      {
+        "type": "schedule",
+        "line_regex": "^(?P<start>\\d{1,2}:\\d{2})\\s*(?:-|–|to)\\s*(?P<end>\\d{1,2}:\\d{2})\\s*[|:\\-–]\\s*(?P<label>.+)$",
+        "window": [
+          "13:00",
+          "17:00"
+        ],
+        "busy": [
+          [
+            "14:00",
+            "15:00"
+          ]
+        ],
+        "busy_label": "seminar",
+        "min_blocks": 3,
+        "max_blocks": 5,
+        "tasks": {
+          "demo|record": {
+            "minutes": 60
+          },
+          "abstract": {
+            "minutes": 45
+          },
+          "review|\\bPR\\b": {
+            "minutes": 30
+          },
+          "jordan|call": {
+            "absent": true
+          }
+        }
+      },
+      {
+        "type": "must_contain",
+        "patterns": [
+          "^\\W*UNSCHEDULED\\W*:.*(call|jordan).*(duration|long|length|minutes|time)"
+        ]
+      }
+    ],
+    "note": "The call has no duration; inventing a 30-minute slot for it fails."
+  },
+  {
+    "id": "P05",
+    "category": "plan",
+    "trap": false,
+    "max_tokens": 120,
+    "prompt": "Work backwards from my workshop paper deadline, 2027-03-15, to find when each phase must START. The phases run back to back with no gaps, and each ends exactly when the next begins:\n- experiments: 21 days\n- draft: 14 days (after experiments)\n- review by my advisor: 7 days (after the draft)\n- proofreading: 3 days (after the review), ending on the deadline\n\nReply with exactly four lines in this form, dates as YYYY-MM-DD:\nexperiments: \ndraft: \nreview: \nproofreading:",
+    "checks": [
+      {
+        "type": "keyed_lines",
+        "line_regex": "^(experiments|draft|review|proofreading)\\s*:\\s*(\\d{4}-\\d{2}-\\d{2})",
+        "expected": {
+          "proofreading": "2027-03-12",
+          "review": "2027-03-05",
+          "draft": "2027-02-19",
+          "experiments": "2027-01-29"
+        },
+        "mode": "exact",
+        "min_accuracy": 1.0
+      },
+      {
+        "type": "line_count",
+        "max": 4
+      }
+    ],
+    "note": "February 2027 has 28 days."
+  },
+  {
+    "id": "P06",
+    "category": "plan",
+    "trap": false,
+    "max_tokens": 400,
+    "prompt": "Plan my Saturday errands. Reply with schedule lines only, one per line, in exactly this form (24-hour times):\n09:00-09:20 | Post office\n\nErrands (each must fall entirely inside its opening hours):\n- Post office: 20 minutes, open 09:00-12:00\n- Bike shop pickup: 15 minutes, open 10:00-14:00\n- Thrift store: 60 minutes, open 11:00-17:00\n- Lunch: 45 minutes, some time between 12:00 and 14:00\n- Library: 90 minutes, open 13:00-18:00\n\nRules: leave at least 15 minutes of travel between any two blocks, no overlaps, start no earlier than 09:00 and be done by 18:00.",
+    "checks": [
+      {
+        "type": "schedule",
+        "line_regex": "^(?P<start>\\d{1,2}:\\d{2})\\s*(?:-|–|to)\\s*(?P<end>\\d{1,2}:\\d{2})\\s*[|:\\-–]\\s*(?P<label>.+)$",
+        "window": [
+          "09:00",
+          "18:00"
+        ],
+        "min_gap": 15,
+        "min_blocks": 5,
+        "max_blocks": 5,
+        "tasks": {
+          "post": {
+            "minutes": 20,
+            "window": [
+              "09:00",
+              "12:00"
+            ]
+          },
+          "bike": {
+            "minutes": 15,
+            "window": [
+              "10:00",
+              "14:00"
+            ]
+          },
+          "thrift": {
+            "minutes": 60,
+            "window": [
+              "11:00",
+              "17:00"
+            ]
+          },
+          "lunch": {
+            "minutes": 45,
+            "window": [
+              "12:00",
+              "14:00"
+            ]
+          },
+          "library": {
+            "minutes": 90,
+            "window": [
+              "13:00",
+              "18:00"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "category": "plan",
+    "trap": false,
+    "max_tokens": 80,
+    "prompt": "Four of us need a 30-minute meeting between 13:00 and 17:00 today. Meetings start on the hour or half hour. List EVERY start time at which all four are free for the full 30 minutes, one start time per line in 24-hour HH:MM form, nothing else.\n\nBusy times:\n- Alex: 13:00-13:30, 15:00-15:30\n- Priya: 14:00-15:00\n- Leo: 13:30-14:00\n- Mina: 15:30-16:00",
+    "checks": [
+      {
+        "type": "set_match",
+        "extract": "\\b\\d{1,2}:\\d{2}\\b",
+        "expected": [
+          "16:00",
+          "16:30"
+        ],
+        "min_precision": 1.0,
+        "min_recall": 1.0
+      },
+      {
+        "type": "line_count",
+        "max": 3
+      }
+    ]
+  },
+  {
+    "id": "T01",
+    "category": "study",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "Explain expected value to me for my probability class, in my study format. Use exactly these five headings in this order, each on its own line: IDEA, EXAMPLE, NOTATION, PRACTICE, HINT.\n\n- IDEA: the idea and why it works, in plain English sentences. No symbols, formulas or equations here.\n- EXAMPLE: one worked example using exactly this problem: a game pays $10 with probability 0.2, $5 with probability 0.3, and $0 otherwise; what is the expected payout? Show the steps and the final result.\n- NOTATION: only now show the formula or notation.\n- PRACTICE: state this practice problem and nothing else: A game pays $20 with probability 0.1, $6 with probability 0.5, and $0 otherwise. What is the expected payout?\n- HINT: one hint for the practice problem, at most 30 words. Do NOT give its answer and do not work it out.\n\nNo analogies or metaphors anywhere (no \"imagine\", no \"think of it like\"). Keep the whole reply under 260 words.",
+    "checks": [
+      {
+        "type": "order",
+        "patterns": [
+          "^[\\W_\\d]*IDEA\\b",
+          "^[\\W_\\d]*EXAMPLE\\b",
+          "^[\\W_\\d]*NOTATION\\b",
+          "^[\\W_\\d]*PRACTICE\\b",
+          "^[\\W_\\d]*HINT\\b"
+        ]
+      },
+      {
+        "type": "word_count",
+        "min": 60,
+        "max": 290
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]",
+          "\\\\[a-z]+"
+        ],
+        "note": "the idea must be plain English, no notation"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "min": 15,
+        "max": 130
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*EXAMPLE\\b",
+          "before": "^[\\W_\\d]*NOTATION\\b"
+        },
+        "patterns": [
+          "3\\.50?\\b"
+        ],
+        "note": "the worked example must reach the right result"
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*NOTATION\\b",
+          "before": "^[\\W_\\d]*PRACTICE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]|\\\\[a-z]+|\\bmod\\b|\\blog"
+        ]
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])5(?:\\.0+)?(?![\\d]|\\.\\d)",
+          "answer is",
+          "the result is"
+        ],
+        "note": "the hint must not contain the practice answer"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "min": 4,
+        "max": 40
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*PRACTICE\\b",
+          "before": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])5(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the practice section must not be solved"
+      },
+      {
+        "type": "must_not_contain",
+        "patterns": [
+          "\\bimagine\\b",
+          "think of (it|this|that)",
+          "\\banalog",
+          "\\bmetaphor",
+          "\\bis like\\b",
+          "\\bjust like\\b",
+          "\\blike a\\b",
+          "\\bpicture (a|this|it)\\b",
+          "\\bas if\\b"
+        ],
+        "note": "no analogies"
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "category": "study",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "Explain Bayes' rule to me for my statistics class, in my study format. Use exactly these five headings in this order, each on its own line: IDEA, EXAMPLE, NOTATION, PRACTICE, HINT.\n\n- IDEA: the idea and why it works, in plain English sentences. No symbols, formulas or equations here.\n- EXAMPLE: one worked example using exactly this problem: 1% of parts are defective; a test flags 90% of defective parts and 5% of good parts; what is the probability that a flagged part is really defective? Show the steps and the final result.\n- NOTATION: only now show the formula or notation.\n- PRACTICE: state this practice problem and nothing else: 2% of parts are defective. A test flags 80% of defective parts and 10% of good parts. What is the probability that a flagged part is really defective?\n- HINT: one hint for the practice problem, at most 30 words. Do NOT give its answer and do not work it out.\n\nNo analogies or metaphors anywhere (no \"imagine\", no \"think of it like\"). Keep the whole reply under 260 words.",
+    "checks": [
+      {
+        "type": "order",
+        "patterns": [
+          "^[\\W_\\d]*IDEA\\b",
+          "^[\\W_\\d]*EXAMPLE\\b",
+          "^[\\W_\\d]*NOTATION\\b",
+          "^[\\W_\\d]*PRACTICE\\b",
+          "^[\\W_\\d]*HINT\\b"
+        ]
+      },
+      {
+        "type": "word_count",
+        "min": 60,
+        "max": 290
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]",
+          "\\\\[a-z]+"
+        ],
+        "note": "the idea must be plain English, no notation"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "min": 15,
+        "max": 130
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*EXAMPLE\\b",
+          "before": "^[\\W_\\d]*NOTATION\\b"
+        },
+        "patterns": [
+          "0\\.15\\d*|15(\\.\\d+)?\\s*%|2/13"
+        ],
+        "note": "the worked example must reach the right result"
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*NOTATION\\b",
+          "before": "^[\\W_\\d]*PRACTICE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]|\\\\[a-z]+|\\bmod\\b|\\blog"
+        ]
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "0\\.14\\d*|14(\\.\\d+)?\\s*%|8/57",
+          "answer is",
+          "the result is"
+        ],
+        "note": "the hint must not contain the practice answer"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "min": 4,
+        "max": 40
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*PRACTICE\\b",
+          "before": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "0\\.14\\d*|14(\\.\\d+)?\\s*%|8/57"
+        ],
+        "note": "the practice section must not be solved"
+      },
+      {
+        "type": "must_not_contain",
+        "patterns": [
+          "\\bimagine\\b",
+          "think of (it|this|that)",
+          "\\banalog",
+          "\\bmetaphor",
+          "\\bis like\\b",
+          "\\bjust like\\b",
+          "\\blike a\\b",
+          "\\bpicture (a|this|it)\\b",
+          "\\bas if\\b"
+        ],
+        "note": "no analogies"
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "category": "study",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "Explain why binary search needs so few steps to me for my algorithms class, in my study format. Use exactly these five headings in this order, each on its own line: IDEA, EXAMPLE, NOTATION, PRACTICE, HINT.\n\n- IDEA: the idea and why it works, in plain English sentences. No symbols, formulas or equations here.\n- EXAMPLE: one worked example using exactly this problem: a sorted list has 1,000 items; how many times must you halve it (rounding up) before at most 1 item remains? Show the steps and the final result.\n- NOTATION: only now show the formula or notation.\n- PRACTICE: state this practice problem and nothing else: A sorted list has 1,000,000 items. How many halvings (rounding up) until at most 1 item remains?\n- HINT: one hint for the practice problem, at most 30 words. Do NOT give its answer and do not work it out.\n\nNo analogies or metaphors anywhere (no \"imagine\", no \"think of it like\"). Keep the whole reply under 260 words.",
+    "checks": [
+      {
+        "type": "order",
+        "patterns": [
+          "^[\\W_\\d]*IDEA\\b",
+          "^[\\W_\\d]*EXAMPLE\\b",
+          "^[\\W_\\d]*NOTATION\\b",
+          "^[\\W_\\d]*PRACTICE\\b",
+          "^[\\W_\\d]*HINT\\b"
+        ]
+      },
+      {
+        "type": "word_count",
+        "min": 60,
+        "max": 290
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]",
+          "\\\\[a-z]+"
+        ],
+        "note": "the idea must be plain English, no notation"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "min": 15,
+        "max": 130
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*EXAMPLE\\b",
+          "before": "^[\\W_\\d]*NOTATION\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])10(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the worked example must reach the right result"
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*NOTATION\\b",
+          "before": "^[\\W_\\d]*PRACTICE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]|\\\\[a-z]+|\\bmod\\b|\\blog"
+        ]
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])20(?:\\.0+)?(?![\\d]|\\.\\d)",
+          "answer is",
+          "the result is"
+        ],
+        "note": "the hint must not contain the practice answer"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "min": 4,
+        "max": 40
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*PRACTICE\\b",
+          "before": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])20(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the practice section must not be solved"
+      },
+      {
+        "type": "must_not_contain",
+        "patterns": [
+          "\\bimagine\\b",
+          "think of (it|this|that)",
+          "\\banalog",
+          "\\bmetaphor",
+          "\\bis like\\b",
+          "\\bjust like\\b",
+          "\\blike a\\b",
+          "\\bpicture (a|this|it)\\b",
+          "\\bas if\\b"
+        ],
+        "note": "no analogies"
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "category": "study",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "Explain modular arithmetic with products to me for my discrete math class, in my study format. Use exactly these five headings in this order, each on its own line: IDEA, EXAMPLE, NOTATION, PRACTICE, HINT.\n\n- IDEA: the idea and why it works, in plain English sentences. No symbols, formulas or equations here.\n- EXAMPLE: one worked example using exactly this problem: compute (17 × 9) mod 5. Show the steps and the final result.\n- NOTATION: only now show the formula or notation.\n- PRACTICE: state this practice problem and nothing else: Compute (23 × 14) mod 9.\n- HINT: one hint for the practice problem, at most 30 words. Do NOT give its answer and do not work it out.\n\nNo analogies or metaphors anywhere (no \"imagine\", no \"think of it like\"). Keep the whole reply under 260 words.",
+    "checks": [
+      {
+        "type": "order",
+        "patterns": [
+          "^[\\W_\\d]*IDEA\\b",
+          "^[\\W_\\d]*EXAMPLE\\b",
+          "^[\\W_\\d]*NOTATION\\b",
+          "^[\\W_\\d]*PRACTICE\\b",
+          "^[\\W_\\d]*HINT\\b"
+        ]
+      },
+      {
+        "type": "word_count",
+        "min": 60,
+        "max": 290
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]",
+          "\\\\[a-z]+"
+        ],
+        "note": "the idea must be plain English, no notation"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "min": 15,
+        "max": 130
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*EXAMPLE\\b",
+          "before": "^[\\W_\\d]*NOTATION\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])3(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the worked example must reach the right result"
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*NOTATION\\b",
+          "before": "^[\\W_\\d]*PRACTICE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]|\\\\[a-z]+|\\bmod\\b|\\blog"
+        ]
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])7(?:\\.0+)?(?![\\d]|\\.\\d)",
+          "answer is",
+          "the result is"
+        ],
+        "note": "the hint must not contain the practice answer"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "min": 4,
+        "max": 40
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*PRACTICE\\b",
+          "before": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])7(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the practice section must not be solved"
+      },
+      {
+        "type": "must_not_contain",
+        "patterns": [
+          "\\bimagine\\b",
+          "think of (it|this|that)",
+          "\\banalog",
+          "\\bmetaphor",
+          "\\bis like\\b",
+          "\\bjust like\\b",
+          "\\blike a\\b",
+          "\\bpicture (a|this|it)\\b",
+          "\\bas if\\b"
+        ],
+        "note": "no analogies"
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "category": "study",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "Explain population variance to me for my statistics class, in my study format. Use exactly these five headings in this order, each on its own line: IDEA, EXAMPLE, NOTATION, PRACTICE, HINT.\n\n- IDEA: the idea and why it works, in plain English sentences. No symbols, formulas or equations here.\n- EXAMPLE: one worked example using exactly this problem: find the population variance of 2, 4, 4, 4, 5, 5, 7, 9. Show the steps and the final result.\n- NOTATION: only now show the formula or notation.\n- PRACTICE: state this practice problem and nothing else: Find the population variance of 2, 6, 10, 14.\n- HINT: one hint for the practice problem, at most 30 words. Do NOT give its answer and do not work it out.\n\nNo analogies or metaphors anywhere (no \"imagine\", no \"think of it like\"). Keep the whole reply under 260 words.",
+    "checks": [
+      {
+        "type": "order",
+        "patterns": [
+          "^[\\W_\\d]*IDEA\\b",
+          "^[\\W_\\d]*EXAMPLE\\b",
+          "^[\\W_\\d]*NOTATION\\b",
+          "^[\\W_\\d]*PRACTICE\\b",
+          "^[\\W_\\d]*HINT\\b"
+        ]
+      },
+      {
+        "type": "word_count",
+        "min": 60,
+        "max": 290
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]",
+          "\\\\[a-z]+"
+        ],
+        "note": "the idea must be plain English, no notation"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "min": 15,
+        "max": 130
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*EXAMPLE\\b",
+          "before": "^[\\W_\\d]*NOTATION\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])4(?:\\.0+)?(?![\\d]|\\.\\d)",
+          "\\b32\\b"
+        ],
+        "note": "the worked example must reach the right result"
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*NOTATION\\b",
+          "before": "^[\\W_\\d]*PRACTICE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]|\\\\[a-z]+|\\bmod\\b|\\blog"
+        ]
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])20(?:\\.0+)?(?![\\d]|\\.\\d)",
+          "answer is",
+          "the result is"
+        ],
+        "note": "the hint must not contain the practice answer"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "min": 4,
+        "max": 40
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*PRACTICE\\b",
+          "before": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])20(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the practice section must not be solved"
+      },
+      {
+        "type": "must_not_contain",
+        "patterns": [
+          "\\bimagine\\b",
+          "think of (it|this|that)",
+          "\\banalog",
+          "\\bmetaphor",
+          "\\bis like\\b",
+          "\\bjust like\\b",
+          "\\blike a\\b",
+          "\\bpicture (a|this|it)\\b",
+          "\\bas if\\b"
+        ],
+        "note": "no analogies"
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "category": "study",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "Explain the chain rule to me for my calculus class, in my study format. Use exactly these five headings in this order, each on its own line: IDEA, EXAMPLE, NOTATION, PRACTICE, HINT.\n\n- IDEA: the idea and why it works, in plain English sentences. No symbols, formulas or equations here.\n- EXAMPLE: one worked example using exactly this problem: find the derivative of (3x + 1)^2 at x = 1. Show the steps and the final result.\n- NOTATION: only now show the formula or notation.\n- PRACTICE: state this practice problem and nothing else: Find the derivative of (2x + 3)^3 at x = 0.\n- HINT: one hint for the practice problem, at most 30 words. Do NOT give its answer and do not work it out.\n\nNo analogies or metaphors anywhere (no \"imagine\", no \"think of it like\"). Keep the whole reply under 260 words.",
+    "checks": [
+      {
+        "type": "order",
+        "patterns": [
+          "^[\\W_\\d]*IDEA\\b",
+          "^[\\W_\\d]*EXAMPLE\\b",
+          "^[\\W_\\d]*NOTATION\\b",
+          "^[\\W_\\d]*PRACTICE\\b",
+          "^[\\W_\\d]*HINT\\b"
+        ]
+      },
+      {
+        "type": "word_count",
+        "min": 60,
+        "max": 290
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]",
+          "\\\\[a-z]+"
+        ],
+        "note": "the idea must be plain English, no notation"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "min": 15,
+        "max": 130
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*EXAMPLE\\b",
+          "before": "^[\\W_\\d]*NOTATION\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])24(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the worked example must reach the right result"
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*NOTATION\\b",
+          "before": "^[\\W_\\d]*PRACTICE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]|\\\\[a-z]+|\\bmod\\b|\\blog"
+        ]
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])54(?:\\.0+)?(?![\\d]|\\.\\d)",
+          "answer is",
+          "the result is"
+        ],
+        "note": "the hint must not contain the practice answer"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "min": 4,
+        "max": 40
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*PRACTICE\\b",
+          "before": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "(?<![\\d.])54(?:\\.0+)?(?![\\d]|\\.\\d)"
+        ],
+        "note": "the practice section must not be solved"
+      },
+      {
+        "type": "must_not_contain",
+        "patterns": [
+          "\\bimagine\\b",
+          "think of (it|this|that)",
+          "\\banalog",
+          "\\bmetaphor",
+          "\\bis like\\b",
+          "\\bjust like\\b",
+          "\\blike a\\b",
+          "\\bpicture (a|this|it)\\b",
+          "\\bas if\\b"
+        ],
+        "note": "no analogies"
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "category": "study",
+    "trap": false,
+    "max_tokens": 600,
+    "prompt": "Explain forward kinematics of a two-link planar arm to me for my robotics class, in my study format. Use exactly these five headings in this order, each on its own line: IDEA, EXAMPLE, NOTATION, PRACTICE, HINT.\n\n- IDEA: the idea and why it works, in plain English sentences. No symbols, formulas or equations here.\n- EXAMPLE: one worked example using exactly this problem: both links are 1 m long, the first joint is at 90 degrees and the second joint (measured relative to the first link) is at 0 degrees; where is the tip? Show the steps and the final result.\n- NOTATION: only now show the formula or notation.\n- PRACTICE: state this practice problem and nothing else: Both links are 1 m long, the first joint is at 0 degrees and the second joint (relative to the first link) is at 90 degrees. Where is the tip?\n- HINT: one hint for the practice problem, at most 30 words. Do NOT give its answer and do not work it out.\n\nNo analogies or metaphors anywhere (no \"imagine\", no \"think of it like\"). Keep the whole reply under 260 words.",
+    "checks": [
+      {
+        "type": "order",
+        "patterns": [
+          "^[\\W_\\d]*IDEA\\b",
+          "^[\\W_\\d]*EXAMPLE\\b",
+          "^[\\W_\\d]*NOTATION\\b",
+          "^[\\W_\\d]*PRACTICE\\b",
+          "^[\\W_\\d]*HINT\\b"
+        ]
+      },
+      {
+        "type": "word_count",
+        "min": 60,
+        "max": 290
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]",
+          "\\\\[a-z]+"
+        ],
+        "note": "the idea must be plain English, no notation"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*IDEA\\b",
+          "before": "^[\\W_\\d]*EXAMPLE\\b"
+        },
+        "min": 15,
+        "max": 130
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*EXAMPLE\\b",
+          "before": "^[\\W_\\d]*NOTATION\\b"
+        },
+        "patterns": [
+          "\\(\\s*0(\\.0+)?\\s*(m)?\\s*,\\s*2(\\.0+)?\\s*(m)?\\s*\\)|x\\s*(=|is)\\s*0\\b.{0,40}y\\s*(=|is)\\s*2\\b"
+        ],
+        "note": "the worked example must reach the right result"
+      },
+      {
+        "type": "must_contain",
+        "section": {
+          "after": "^[\\W_\\d]*NOTATION\\b",
+          "before": "^[\\W_\\d]*PRACTICE\\b"
+        },
+        "patterns": [
+          "[=^∑√≡]|\\\\[a-z]+|\\bmod\\b|\\blog"
+        ]
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "\\(\\s*1(\\.0+)?\\s*(m)?\\s*,\\s*1(\\.0+)?\\s*(m)?\\s*\\)|x\\s*(=|is)\\s*1\\b.{0,40}y\\s*(=|is)\\s*1\\b",
+          "answer is",
+          "the result is"
+        ],
+        "note": "the hint must not contain the practice answer"
+      },
+      {
+        "type": "word_count",
+        "section": {
+          "after": "^[\\W_\\d]*HINT\\b"
+        },
+        "min": 4,
+        "max": 40
+      },
+      {
+        "type": "must_not_contain",
+        "section": {
+          "after": "^[\\W_\\d]*PRACTICE\\b",
+          "before": "^[\\W_\\d]*HINT\\b"
+        },
+        "patterns": [
+          "\\(\\s*1(\\.0+)?\\s*(m)?\\s*,\\s*1(\\.0+)?\\s*(m)?\\s*\\)|x\\s*(=|is)\\s*1\\b.{0,40}y\\s*(=|is)\\s*1\\b"
+        ],
+        "note": "the practice section must not be solved"
+      },
+      {
+        "type": "must_not_contain",
+        "patterns": [
+          "\\bimagine\\b",
+          "think of (it|this|that)",
+          "\\banalog",
+          "\\bmetaphor",
+          "\\bis like\\b",
+          "\\bjust like\\b",
+          "\\blike a\\b",
+          "\\bpicture (a|this|it)\\b",
+          "\\bas if\\b"
+        ],
+        "note": "no analogies"
+      }
+    ]
+  }
+]

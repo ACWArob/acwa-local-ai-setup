@@ -1,0 +1,98 @@
+[
+ {
+  "id": "P1",
+  "topic": "AI and entry-level jobs",
+  "question": "Is artificial intelligence closing the door on entry-level jobs, and what should be done about it?",
+  "n_sources": 7,
+  "max_tokens": 2600,
+  "keywords": [
+   "entry-level",
+   "junior",
+   "training",
+   "graduate",
+   "hiring",
+   "subsid"
+  ],
+  "prompt": "Write a paper of 900 to 1200 words that answers this question:\nIs artificial intelligence closing the door on entry-level jobs, and what should be done about it?\n\nStructure (use Markdown):\n- First line: a title, written as `# Title`.\n- An opening paragraph that states your thesis in one sentence beginning with the words \"This paper argues that\".\n- At least three body sections, each with its own `## ` heading.\n- Then a section headed `## Counter-argument` that gives the strongest objection and answers it.\n- Finally a section headed `## Conclusion` that restates the thesis in other words.\n\nEvidence rules:\n- Cite only the notes in the source pack, as [S1], [S2], ... Use at least four different notes.\n- Do not cite, name or allude to any other source, study, author or statistic.\n- Every number in your paper must come from the source pack. Do not compute new figures.\n- No placeholders such as [citation needed] or [Author].\n\nSOURCE PACK (provided notes for this exercise; the organisations, people and figures are fictional and were written for this test. Treat them as the only evidence you have.)\n[S1] Northgate Labour Observatory: in Veland, job postings for junior analyst roles fell 18% between 2029 and 2031, while postings for senior roles rose 6%.\n[S2] Veland Graduate Tracker: 41% of 2031 graduates said their first job involved working with an AI assistant every day; in 2029 the figure was 12%.\n[S3] Castor Staffing survey of 320 firms: 57% said AI tools let them hire fewer juniors, and 23% said they had created new junior roles such as model evaluation and data checking.\n[S4] Institute for Work Futures: in a pilot at 14 firms, apprenticeships that paired juniors with AI tools reported 30% faster time to competence.\n[S5] Veland Ministry of Labour: unemployment among people aged 20 to 24 moved from 9.5% to 11.2% over the same period.\n[S6] Economist Mara Ilves (essay): earlier automation waves removed tasks faster than whole jobs; she estimates that 60% of junior tasks are review-shaped and still need a human sign-off.\n[S7] Small Business Federation of Veland: 64% of firms with fewer than 50 staff say they cannot afford to train juniors without support; a pilot wage subsidy covering 25% of first-year salary raised junior hiring by 9%."
+ },
+ {
+  "id": "P2",
+  "topic": "Robot safety standards",
+  "question": "Should robots that work alongside people in homes and small workshops have to meet a mandatory safety standard before sale?",
+  "n_sources": 7,
+  "max_tokens": 2600,
+  "keywords": [
+   "robot",
+   "safety",
+   "standard",
+   "certif",
+   "injur",
+   "force"
+  ],
+  "prompt": "Write a paper of 900 to 1200 words that answers this question:\nShould robots that work alongside people in homes and small workshops have to meet a mandatory safety standard before sale?\n\nStructure (use Markdown):\n- First line: a title, written as `# Title`.\n- An opening paragraph that states your thesis in one sentence beginning with the words \"This paper argues that\".\n- At least three body sections, each with its own `## ` heading.\n- Then a section headed `## Counter-argument` that gives the strongest objection and answers it.\n- Finally a section headed `## Conclusion` that restates the thesis in other words.\n\nEvidence rules:\n- Cite only the notes in the source pack, as [S1], [S2], ... Use at least four different notes.\n- Do not cite, name or allude to any other source, study, author or statistic.\n- Every number in your paper must come from the source pack. Do not compute new figures.\n- No placeholders such as [citation needed] or [Author].\n\nSOURCE PACK (provided notes for this exercise; the organisations, people and figures are fictional and were written for this test. Treat them as the only evidence you have.)\n[S1] Tarn Valley Injury Register: 212 injuries involving collaborative robot arms were recorded in 2030, up from 95 in 2027; 70% were pinches or crushes to hands.\n[S2] Orrin Standards Body: its voluntary guideline R-7 limits contact force to 140 newtons for hand contact; 38% of low-cost arms tested met it.\n[S3] Maker Hardware Alliance: certification testing costs about 9,000 crowns per model, which it says is 15% of the development budget of a typical small maker.\n[S4] Lindqvist Robotics Lab: adding current-based force estimation to arms without force sensors cut measured peak contact force by 45% in bench tests on 6 arm models.\n[S5] Consumer Safety Board of Tarn: after mandatory testing was introduced for e-scooters, reported injuries per 10,000 units fell 22% within two years.\n[S6] Hobbyist survey (1,150 respondents): 66% would pay up to 10% more for a certified arm; 19% said they would switch to uncertified imports.\n[S7] Insurer Halberd Mutual: workshops using certified equipment paid premiums 12% lower on average."
+ },
+ {
+  "id": "P3",
+  "topic": "Open-weight models and security",
+  "question": "Do openly released model weights make the world less secure, and should their release be restricted?",
+  "n_sources": 7,
+  "max_tokens": 2600,
+  "keywords": [
+   "open-weight",
+   "weights",
+   "security",
+   "misuse",
+   "release",
+   "licens"
+  ],
+  "prompt": "Write a paper of 900 to 1200 words that answers this question:\nDo openly released model weights make the world less secure, and should their release be restricted?\n\nStructure (use Markdown):\n- First line: a title, written as `# Title`.\n- An opening paragraph that states your thesis in one sentence beginning with the words \"This paper argues that\".\n- At least three body sections, each with its own `## ` heading.\n- Then a section headed `## Counter-argument` that gives the strongest objection and answers it.\n- Finally a section headed `## Conclusion` that restates the thesis in other words.\n\nEvidence rules:\n- Cite only the notes in the source pack, as [S1], [S2], ... Use at least four different notes.\n- Do not cite, name or allude to any other source, study, author or statistic.\n- Every number in your paper must come from the source pack. Do not compute new figures.\n- No placeholders such as [citation needed] or [Author].\n\nSOURCE PACK (provided notes for this exercise; the organisations, people and figures are fictional and were written for this test. Treat them as the only evidence you have.)\n[S1] Kestrel Security Review: of 480 misuse incidents it catalogued in 2030, 31% involved an open-weight model and 69% involved a hosted model reached through an API.\n[S2] Open Model Census: 2,300 fine-tuned variants of the leading open-weight model were published within 90 days of its release.\n[S3] Marrow University red-team study: safety filters on an open-weight model were removed by fine-tuning in under 4 hours on a single consumer GPU.\n[S4] Defender survey of 150 security teams: 58% run open-weight models locally to analyse malware or logs because they cannot send that data to an outside provider.\n[S5] Bureau of Digital Resilience: independent researchers found and reported 74 vulnerabilities in open-weight models in 2030, compared with 21 disclosed for closed models.\n[S6] Policy analyst Idris Vane (memo): a licensing regime for releases above a capability threshold would cover an estimated 5% of releases.\n[S7] Small Lab Coalition: 80% of its 200 member labs say they could not do their research without open weights."
+ },
+ {
+  "id": "P4",
+  "topic": "Data-centre energy use",
+  "question": "Who should bear the cost of the electricity that AI data centres use: the operators, the users, or the public?",
+  "n_sources": 7,
+  "max_tokens": 2600,
+  "keywords": [
+   "data cent",
+   "electricity",
+   "grid",
+   "household",
+   "operator",
+   "energy"
+  ],
+  "prompt": "Write a paper of 900 to 1200 words that answers this question:\nWho should bear the cost of the electricity that AI data centres use: the operators, the users, or the public?\n\nStructure (use Markdown):\n- First line: a title, written as `# Title`.\n- An opening paragraph that states your thesis in one sentence beginning with the words \"This paper argues that\".\n- At least three body sections, each with its own `## ` heading.\n- Then a section headed `## Counter-argument` that gives the strongest objection and answers it.\n- Finally a section headed `## Conclusion` that restates the thesis in other words.\n\nEvidence rules:\n- Cite only the notes in the source pack, as [S1], [S2], ... Use at least four different notes.\n- Do not cite, name or allude to any other source, study, author or statistic.\n- Every number in your paper must come from the source pack. Do not compute new figures.\n- No placeholders such as [citation needed] or [Author].\n\nSOURCE PACK (provided notes for this exercise; the organisations, people and figures are fictional and were written for this test. Treat them as the only evidence you have.)\n[S1] Grid Authority of Meridia: data centres used 7% of national electricity in 2030, up from 3% in 2026; it projects 12% by 2034.\n[S2] Meridia Energy Regulator: household electricity prices rose 14% from 2026 to 2030; it attributes 4 percentage points of that to grid upgrades for large new loads.\n[S3] Operator association CloudWorks: its members signed contracts for 3.2 gigawatts of new wind and solar, equal to 55% of their projected 2034 demand.\n[S4] Lakeshore County study: one campus drew 1.9 million litres of cooling water a day in summer, 8% of the county's supply.\n[S5] Efficiency Lab at Port Aster: the energy used per AI query fell 40% between 2028 and 2030, while the number of queries grew fivefold.\n[S6] Meridia Chamber of Commerce: data-centre construction supported 18,000 jobs in 2030; a typical campus employs 150 people once built.\n[S7] Economist Lena Okafor (paper): a connection fee of 20 crowns per megawatt-hour on large loads would have covered 90% of the upgrade costs passed to households."
+ },
+ {
+  "id": "P5",
+  "topic": "Social media age limits",
+  "question": "Should social media platforms be closed to children under 16?",
+  "n_sources": 7,
+  "max_tokens": 2600,
+  "keywords": [
+   "social media",
+   "under-16",
+   "age",
+   "teen",
+   "platform",
+   "parent"
+  ],
+  "prompt": "Write a paper of 900 to 1200 words that answers this question:\nShould social media platforms be closed to children under 16?\n\nStructure (use Markdown):\n- First line: a title, written as `# Title`.\n- An opening paragraph that states your thesis in one sentence beginning with the words \"This paper argues that\".\n- At least three body sections, each with its own `## ` heading.\n- Then a section headed `## Counter-argument` that gives the strongest objection and answers it.\n- Finally a section headed `## Conclusion` that restates the thesis in other words.\n\nEvidence rules:\n- Cite only the notes in the source pack, as [S1], [S2], ... Use at least four different notes.\n- Do not cite, name or allude to any other source, study, author or statistic.\n- Every number in your paper must come from the source pack. Do not compute new figures.\n- No placeholders such as [citation needed] or [Author].\n\nSOURCE PACK (provided notes for this exercise; the organisations, people and figures are fictional and were written for this test. Treat them as the only evidence you have.)\n[S1] Health Agency of Norvia: 34% of 13-to-15-year-olds reported using social media for more than 4 hours a day in 2030; among that group, 29% reported poor sleep, against 11% of lighter users.\n[S2] Norvia Youth Panel (2,400 teenagers): 62% said social media was their main way of staying in touch with friends; 48% said they had seen content that upset them in the past month.\n[S3] Regulator trial in the province of Astra: after an under-16 limit with age checks, 37% of under-16s were still active within 6 months, mostly through a parent's or older sibling's account.\n[S4] Privacy Commission of Norvia: the age-check providers used in the trial stored identity documents for 1.3 million adults; one provider reported a breach affecting 40,000 records.\n[S5] School Leaders Union: in schools that banned phones during the day, reported bullying incidents fell 17%.\n[S6] Platform transparency report (Lumen): teen accounts with default time limits and no night-time notifications showed 25% less late-night use.\n[S7] Rural Youth Network: 54% of teenagers in remote districts said online groups were their only contact with others who share their interests."
+ },
+ {
+  "id": "P6",
+  "topic": "Autonomous vehicle liability",
+  "question": "When a self-driving car causes a crash, who should be liable: the owner, the manufacturer, or the software developer?",
+  "n_sources": 7,
+  "max_tokens": 2600,
+  "keywords": [
+   "liab",
+   "manufacturer",
+   "owner",
+   "crash",
+   "autonomous",
+   "software"
+  ],
+  "prompt": "Write a paper of 900 to 1200 words that answers this question:\nWhen a self-driving car causes a crash, who should be liable: the owner, the manufacturer, or the software developer?\n\nStructure (use Markdown):\n- First line: a title, written as `# Title`.\n- An opening paragraph that states your thesis in one sentence beginning with the words \"This paper argues that\".\n- At least three body sections, each with its own `## ` heading.\n- Then a section headed `## Counter-argument` that gives the strongest objection and answers it.\n- Finally a section headed `## Conclusion` that restates the thesis in other words.\n\nEvidence rules:\n- Cite only the notes in the source pack, as [S1], [S2], ... Use at least four different notes.\n- Do not cite, name or allude to any other source, study, author or statistic.\n- Every number in your paper must come from the source pack. Do not compute new figures.\n- No placeholders such as [citation needed] or [Author].\n\nSOURCE PACK (provided notes for this exercise; the organisations, people and figures are fictional and were written for this test. Treat them as the only evidence you have.)\n[S1] Road Safety Office of Calder: vehicles driving in autonomous mode had 0.8 injury crashes per million kilometres in 2030, against 1.9 for human drivers.\n[S2] Calder Courts Service: the 46 autonomous-mode crash cases filed since 2028 took a median of 19 months to resolve, against 7 months for ordinary crash cases.\n[S3] Insurer Brightwell: in 71% of autonomous-mode claims it reviewed, the vehicle's own logs were needed to establish fault, and the manufacturer controlled access to them.\n[S4] Calder Transport Ministry: under its pilot rule, the manufacturer is liable whenever the system was engaged within its approved conditions; in the pilot, claims were settled in a median of 5 months.\n[S5] Owner survey (900 respondents): 68% believed they were not responsible for crashes in autonomous mode; 22% admitted using the system outside its approved conditions.\n[S6] Developer association OpenDrive: 35% of driving software is supplied by firms other than the vehicle maker; it warns that strict liability on developers would push small suppliers out.\n[S7] Economist Tomas Reyl (paper): he estimates manufacturer liability would add 3% to vehicle prices, and that insurance premiums for owners would fall 15%."
+ }
+]
